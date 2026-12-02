@@ -1,5 +1,6 @@
 ---
 import { SITE } from "../consts";
+import CtaButtons from "./CtaButtons.astro";
 
 const navLinks = [
   { href: "/", label: "Ana Sayfa" },
@@ -23,6 +24,9 @@ const navLinks = [
         ))}
       </ul>
     </nav>
+    <div class="header-cta">
+      <CtaButtons variant="compact" />
+    </div>
   </div>
 </header>
 

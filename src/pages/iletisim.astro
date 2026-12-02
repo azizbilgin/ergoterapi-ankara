@@ -7,6 +7,7 @@ import { SITE, MAP_URL } from "../consts";
   <section class="block">
     <h1>İletişim</h1>
     <CtaButtons />
+    <p class="hours-note">Randevu için telefonla veya WhatsApp üzerinden bize ulaşabilirsiniz. Çalışma saatleri için Google İşletme Profili’ne bakın veya arayın.</p>
     <dl>
       <dt>Telefon</dt>
       <dd><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></dd>
@@ -25,6 +26,7 @@ import { SITE, MAP_URL } from "../consts";
 <style>
   .block { padding: 2.5rem 0 3rem; max-width: 42rem; }
   h1 { font-family: var(--font-display); color: var(--color-navy); margin: 0 0 1.25rem; }
+  .hours-note { margin: 1.25rem 0 0; }
   dl { margin: 2rem 0 0; }
   dt { font-weight: 700; color: var(--color-navy); margin-top: 1rem; }
   dd { margin: 0.15rem 0 0; }

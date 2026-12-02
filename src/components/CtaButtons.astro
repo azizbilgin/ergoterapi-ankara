@@ -2,7 +2,7 @@
 import { SITE } from "../consts";
 
 interface Props {
-  variant?: "hero" | "inline";
+  variant?: "hero" | "inline" | "compact";
 }
 
 const { variant = "inline" } = Astro.props;
@@ -43,6 +43,16 @@ const { variant = "inline" } = Astro.props;
   .cta-wa {
     background: var(--color-green);
     color: var(--color-text);
+  }
+
+  .compact {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .compact a {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.9rem;
   }
 
   .hero a {
