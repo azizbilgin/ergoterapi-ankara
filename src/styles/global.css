@@ -1,0 +1,47 @@
+:root {
+  --color-green: #b4c1a3;
+  --color-yellow: #f6c163;
+  --color-lavender: #b197c1;
+  --color-lavender-dark: #7b628f;
+  --color-blue: #a3bce1;
+  --color-coral: #e89d8f;
+  --color-navy: #4a5870;
+  --color-cream: #faf7f2;
+  --color-text: #2f3542;
+  --font-display: "Libre Baskerville", Georgia, serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-cream);
+  line-height: 1.6;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-lavender-dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
