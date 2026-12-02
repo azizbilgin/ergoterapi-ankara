@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaButtons from "../../components/CtaButtons.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.mdx?$/, "") },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const dateFmt = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" });
+---
+<BaseLayout title={`${post.data.title} | Ergoterapist Aslı Değirmenci`} description={post.data.description}>
+  <article class="block">
+    <a class="back" href="/blog/">← Tüm yazılar</a>
+    <h1>{post.data.title}</h1>
+    <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
+    <div class="prose">
+      <Content />
+    </div>
+    <CtaButtons />
+  </article>
+</BaseLayout>
+
+<style>
+  .block { padding: 2.5rem 0 3rem; max-width: 42rem; }
+  .back { display: inline-block; margin-bottom: 1rem; color: var(--color-navy); }
+  h1 { font-family: var(--font-display); color: var(--color-navy); margin: 0 0 0.5rem; }
+  time { font-size: 0.875rem; color: var(--color-navy); opacity: 0.75; }
+  .prose { margin: 1.5rem 0 2rem; line-height: 1.7; }
+  .prose :global(h2) { font-family: var(--font-display); color: var(--color-navy); margin: 2rem 0 0.5rem; font-size: 1.35rem; }
+  .prose :global(ul) { padding-left: 1.25rem; }
+  .prose :global(a) { color: var(--color-navy); }
+</style>
