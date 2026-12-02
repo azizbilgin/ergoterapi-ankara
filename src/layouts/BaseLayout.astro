@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import { SITE } from "../consts";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
 
 interface Props {
   title?: string;
@@ -21,6 +23,24 @@ const { title = SITE.title, description = SITE.description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <slot />
+    <Header />
+    <main class="page">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
+
+<style>
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page {
+    width: min(100% - 2rem, 72rem);
+    margin-inline: auto;
+    flex: 1;
+  }
+</style>
