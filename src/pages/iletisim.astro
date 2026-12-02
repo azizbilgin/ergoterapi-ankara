@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaButtons from "../components/CtaButtons.astro";
+import { SITE, MAP_URL } from "../consts";
+---
+<BaseLayout title="İletişim | Ergoterapist Aslı Değirmenci" description="Ergoterapist Aslı Değirmenci iletişim: telefon, WhatsApp, adres ve harita. Prestij Plaza, Ostim, Yenimahalle / Ankara.">
+  <section class="block">
+    <h1>İletişim</h1>
+    <CtaButtons />
+    <dl>
+      <dt>Telefon</dt>
+      <dd><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></dd>
+      <dt>WhatsApp</dt>
+      <dd><a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp ile yazın</a></dd>
+      <dt>Adres</dt>
+      <dd>{SITE.address}</dd>
+      <dt>Harita</dt>
+      <dd><a href={MAP_URL} target="_blank" rel="noopener noreferrer">Google Haritalar’da aç</a></dd>
+      <dt>Instagram</dt>
+      <dd><a href={SITE.instagram} target="_blank" rel="noopener noreferrer">@ergoterapistaslidegirmenci</a></dd>
+    </dl>
+  </section>
+</BaseLayout>
+
+<style>
+  .block { padding: 2.5rem 0 3rem; max-width: 42rem; }
+  h1 { font-family: var(--font-display); color: var(--color-navy); margin: 0 0 1.25rem; }
+  dl { margin: 2rem 0 0; }
+  dt { font-weight: 700; color: var(--color-navy); margin-top: 1rem; }
+  dd { margin: 0.15rem 0 0; }
+</style>

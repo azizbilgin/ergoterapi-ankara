@@ -1,8 +1,148 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaButtons from "../components/CtaButtons.astro";
 import { SITE } from "../consts";
+
+const highlights = [
+  { title: "Duyu bütünleme", text: "Çocuğun duyusal bilgiyi düzenlemesini ve günlük ortamlara uyum sağlamasını destekleyen çalışmalar." },
+  { title: "Oyun temelli ergoterapi", text: "Oyun içinde beceri geliştirmeye odaklanan, çocuğun ilgisini merkeze alan seanslar." },
+  { title: "Okula hazırlık", text: "İnce motor, dikkat ve günlük yaşam becerilerini okul sürecine hazırlayan destek." },
+  { title: "Günlük yaşam becerileri", text: "Giyinme, yeme ve öz bakım gibi becerilerde çocuğa ve aileye yol gösterme." },
+  { title: "Ebeveyn danışmanlığı", text: "Evde uygulanabilecek önerilerle aileyi sürece dahil eden aile eğitimi." },
+];
 ---
 <BaseLayout>
-  <h1>{SITE.name}</h1>
-  <p>Kurulum iskeleti</p>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{SITE.name}</h1>
+      <p class="lead">Ankara Ostim’de çocukların gelişimini oyun ve günlük yaşam becerileri üzerinden destekleyen ergoterapi.</p>
+      <CtaButtons variant="hero" />
+    </div>
+    <div class="hero-visual" role="img" aria-label="Ergoterapi merkezi için renkli şerit">
+      <div class="stripe">
+        <span style="background: var(--color-green)"></span>
+        <span style="background: var(--color-yellow)"></span>
+        <span style="background: var(--color-lavender)"></span>
+        <span style="background: var(--color-blue)"></span>
+        <span style="background: var(--color-coral)"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="summary">
+    <h2>Hizmetlerimiz</h2>
+    <ul class="highlights">
+      {highlights.map((h) => (
+        <li>
+          <strong>{h.title}</strong>
+          <span>{h.text}</span>
+        </li>
+      ))}
+    </ul>
+    <p><a class="all-link" href="/hizmetler">Tüm hizmetler</a></p>
+    <p class="location">{SITE.address}</p>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 2rem;
+    align-items: center;
+    padding: 3rem 0;
+  }
+
+  .hero-text {
+    animation: rise 0.7s ease-out both;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    margin: 0 0 1rem;
+  }
+
+  .lead {
+    font-size: 1.15rem;
+    margin: 0 0 1.5rem;
+    max-width: 34rem;
+  }
+
+  .hero-visual {
+    min-height: 16rem;
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, #fffdf8 0%, var(--color-cream) 45%, #efe6d8 100%);
+    border: 1px solid rgba(74, 88, 112, 0.12);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    animation: rise 0.9s ease-out 0.15s both;
+  }
+
+  .stripe {
+    display: flex;
+    width: 100%;
+    height: 0.75rem;
+  }
+
+  .stripe span {
+    flex: 1;
+  }
+
+  .summary {
+    padding: 1rem 0 3rem;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    margin: 0 0 1rem;
+  }
+
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .highlights li {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(74, 88, 112, 0.15);
+  }
+
+  .highlights strong {
+    color: var(--color-navy);
+  }
+
+  .all-link {
+    font-weight: 600;
+  }
+
+  .location {
+    color: var(--color-navy);
+    margin-top: 1.5rem;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-text,
+    .hero-visual {
+      animation: none;
+    }
+  }
+</style>

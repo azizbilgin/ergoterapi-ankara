@@ -9,3 +9,27 @@ export const SITE = {
   address: "Prestij Plaza, Ostim, 06510 Yenimahalle / Ankara",
   instagram: "https://www.instagram.com/ergoterapistaslidegirmenci/",
 } as const;
+
+export const MAP_URL =
+  "https://www.google.com/maps/place/Ergoterapist+Aslı+değirmenci/@39.9688684,32.7442009,17z";
+
+export const SERVICES = [
+  "Çocuk ergoterapisi",
+  "Duyu bütünleme",
+  "Duyusal farkındalık",
+  "Hiperaktivite desteği",
+  "Yeme ve beslenme güçlükleri",
+  "Oyun temelli ergoterapi",
+  "Okula hazırlık",
+  "DEHB desteği",
+  "Otizm spektrumunda destek",
+  "DIR Floortime",
+  "Günlük yaşam becerileri",
+  "İnce motor beceriler",
+  "Kaba motor / denge ve koordinasyon",
+  "Dikkat ve konsantrasyon desteği",
+  "Sosyal iletişim becerileri",
+  "Yazı yazma / okul becerileri desteği",
+  "Duygu düzenleme desteği",
+  "Ebeveyn danışmanlığı / aile eğitimi",
+] as const;

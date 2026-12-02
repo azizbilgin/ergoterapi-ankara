@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaButtons from "../components/CtaButtons.astro";
+import ServiceList from "../components/ServiceList.astro";
+---
+<BaseLayout title="Hizmetler | Ergoterapist Aslı Değirmenci" description="Ankara Ostim’de çocuklara yönelik ergoterapi hizmetleri: duyu bütünleme, okula hazırlık, günlük yaşam becerileri ve aile eğitimi.">
+  <section class="block">
+    <h1>Hizmetler</h1>
+    <p class="intro">Çocuğun yaşına ve ihtiyaçlarına göre planlanan, oyun temelli ve aileyi sürece dahil eden ergoterapi çalışmaları.</p>
+    <ServiceList />
+    <h2>Randevu ve bilgi</h2>
+    <p>Çocuğunuz için bilgi almak veya randevu planlamak üzere bize ulaşabilirsiniz.</p>
+    <CtaButtons />
+  </section>
+</BaseLayout>
+
+<style>
+  .block { padding: 2.5rem 0 3rem; }
+  h1, h2 { font-family: var(--font-display); color: var(--color-navy); }
+  h1 { margin: 0 0 0.75rem; }
+  h2 { margin: 2.5rem 0 0.75rem; font-size: 1.4rem; }
+  .intro { max-width: 40rem; margin: 0 0 1.5rem; }
+</style>
