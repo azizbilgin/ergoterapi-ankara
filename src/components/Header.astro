@@ -12,7 +12,10 @@ const navLinks = [
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="logo" href="/">{SITE.name}</a>
+    <a class="logo" href="/">
+      <img src="/logo.jpeg" alt={SITE.name} width="48" height="48" />
+      <span>{SITE.name}</span>
+    </a>
     <nav aria-label="Ana menü">
       <ul>
         {navLinks.map(({ href, label }) => (
@@ -41,10 +44,21 @@ const navLinks = [
   }
 
   .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
     color: var(--color-text);
     font-family: var(--font-display);
     font-weight: 700;
     text-decoration: none;
+  }
+
+  .logo img {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
   }
 
   ul {

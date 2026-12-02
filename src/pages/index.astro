@@ -18,8 +18,16 @@ const highlights = [
       <p class="lead">Ankara Ostim’de çocukların gelişimini oyun ve günlük yaşam becerileri üzerinden destekleyen ergoterapi.</p>
       <CtaButtons variant="hero" />
     </div>
-    <div class="hero-visual" role="img" aria-label="Ergoterapi merkezi için renkli şerit">
-      <div class="stripe">
+    <div class="hero-visual">
+      <img
+        class="hero-img"
+        src="/media/hero.jpg"
+        alt="Ankara Ostim'deki ergoterapi odası: tırmanma çerçevesi, salıncak, yumuşak oyun havuzu ve renkli minderler"
+        width="1600"
+        height="1200"
+        fetchpriority="high"
+      />
+      <div class="stripe" aria-hidden="true">
         <span style="background: var(--color-green)"></span>
         <span style="background: var(--color-yellow)"></span>
         <span style="background: var(--color-lavender)"></span>
@@ -77,9 +85,17 @@ const highlights = [
     background: linear-gradient(145deg, #fffdf8 0%, var(--color-cream) 45%, #efe6d8 100%);
     border: 1px solid rgba(74, 88, 112, 0.12);
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
     overflow: hidden;
     animation: rise 0.9s ease-out 0.15s both;
+  }
+
+  .hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 
   .stripe {
