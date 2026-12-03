@@ -1,0 +1,63 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  loading?: "lazy" | "eager";
+  fetchpriority?: "high" | "low" | "auto";
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  loading = "lazy",
+  fetchpriority,
+  sizes,
+  class: className,
+} = Astro.props;
+
+const webpSrc = src.replace(/\.(jpe?g|png)$/i, ".webp");
+const hasWebp = webpSrc !== src;
+const decoding = loading === "eager" ? "sync" : "async";
+---
+
+{
+  hasWebp ? (
+    <picture class={className}>
+      <source srcset={webpSrc} type="image/webp" sizes={sizes} />
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        loading={loading}
+        fetchpriority={fetchpriority}
+        decoding={decoding}
+        sizes={sizes}
+      />
+    </picture>
+  ) : (
+    <img
+      class={className}
+      src={src}
+      alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      fetchpriority={fetchpriority}
+      decoding={decoding}
+      sizes={sizes}
+    />
+  )
+}
+
+<style>
+  picture {
+    display: contents;
+  }
+</style>

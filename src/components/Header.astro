@@ -5,90 +5,316 @@ import CtaButtons from "./CtaButtons.astro";
 const navLinks = [
   { href: "/", label: "Ana Sayfa" },
   { href: "/hizmetler", label: "Hizmetler" },
+  { href: "/galeri", label: "Galeri" },
+  { href: "/videolar", label: "Videolar" },
   { href: "/hakkinda", label: "Hakkında" },
   { href: "/blog", label: "Blog" },
   { href: "/iletisim", label: "İletişim" },
 ];
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isActive(href: string) {
+  const clean = href.replace(/\/$/, "") || "/";
+  if (clean === "/") return pathname === "/";
+  return pathname === clean || pathname.startsWith(`${clean}/`);
+}
 ---
 
 <header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="/">
-      <img src="/logo.jpeg" alt={SITE.name} width="48" height="48" />
-      <span>{SITE.name}</span>
+  <div class="header-inner container">
+    <a class="logo" href="/" aria-label={SITE.name}>
+      <picture>
+        <source srcset="/logo.webp" type="image/webp" />
+        <img src="/logo.jpeg" alt="" width="56" height="56" decoding="async" />
+      </picture>
+      <span class="logo-text">
+        <span class="logo-name">Aslı Değirmenci</span>
+        <span class="logo-role">Ergoterapist</span>
+      </span>
     </a>
-    <nav aria-label="Ana menü">
+
+    <button
+      type="button"
+      class="menu-toggle"
+      data-menu-toggle
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Menüyü aç"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" data-site-nav aria-label="Ana menü">
       <ul>
         {navLinks.map(({ href, label }) => (
-          <li><a href={href}>{label}</a></li>
+          <li>
+            <a href={href} aria-current={isActive(href) ? "page" : undefined}>
+              {label}
+            </a>
+          </li>
         ))}
       </ul>
+      <div class="nav-cta">
+        <CtaButtons variant="compact" />
+      </div>
     </nav>
-    <div class="header-cta">
+
+    <div class="header-cta desktop-cta">
       <CtaButtons variant="compact" />
     </div>
   </div>
 </header>
 
+<script>
+  function initMenu() {
+    const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+    const nav = document.querySelector<HTMLElement>("[data-site-nav]");
+    if (!toggle || !nav || toggle.dataset.ready === "true") return;
+    toggle.dataset.ready = "true";
+
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+      document.body.classList.toggle("nav-open", open);
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("is-open"));
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setOpen(false));
+    });
+
+    window.matchMedia("(min-width: 64rem)").addEventListener("change", (e) => {
+      if (e.matches) setOpen(false);
+    });
+  }
+
+  initMenu();
+  document.addEventListener("astro:page-load", initMenu);
+</script>
+
 <style>
   .site-header {
-    background: #fff;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-lavender) 35%, transparent);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-border);
   }
 
   .header-inner {
-    width: min(100% - 2rem, 72rem);
-    margin-inline: auto;
-    padding-block: 1rem;
+    min-height: var(--header-height);
+    padding-block: var(--space-3);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem 2rem;
-    flex-wrap: wrap;
+    gap: var(--space-4);
   }
 
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.65rem;
+    gap: var(--space-3);
+    min-width: 0;
     color: var(--color-text);
-    font-family: var(--font-display);
-    font-weight: 700;
     text-decoration: none;
   }
 
-  .logo img {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    object-fit: cover;
+  .logo picture {
     flex-shrink: 0;
+    line-height: 0;
+  }
+
+  .logo img {
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: var(--radius-full);
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    background: var(--color-bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--color-lavender) 22%, transparent);
+  }
+
+  .logo-text {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .logo-name {
+    font-family: var(--font-display);
+    font-size: calc(var(--text-sm) + 0.05rem);
+    font-weight: 700;
+    color: var(--color-lavender-dark);
+    line-height: var(--leading-tight);
+  }
+
+  .logo-role {
+    font-size: 0.78rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-navy);
+    font-weight: 700;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.65rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-elevated);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .menu-toggle:hover {
+    border-color: var(--color-lavender);
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 1.5px;
+    width: 100%;
+    background: var(--color-navy);
+    border-radius: var(--radius-full);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    background: var(--color-bg-elevated);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-5) var(--space-6) var(--space-6);
+    box-shadow: var(--shadow-md);
+  }
+
+  .site-nav.is-open {
+    display: grid;
+    gap: var(--space-5);
   }
 
   ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
+    display: grid;
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   nav a {
+    display: block;
+    padding: var(--space-3) var(--space-2);
     color: var(--color-text);
     font-weight: 600;
+    font-size: var(--text-base);
     text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
 
   nav a:hover {
     color: var(--color-lavender-dark);
+    background: color-mix(in srgb, var(--color-lavender) 12%, transparent);
   }
 
-  @media (max-width: 40rem) {
-    .header-inner,
+  nav a[aria-current="page"] {
+    color: var(--color-lavender-dark);
+    background: color-mix(in srgb, var(--color-lavender) 16%, transparent);
+  }
+
+  .desktop-cta {
+    display: none;
+  }
+
+  .nav-cta {
+    display: block;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 64rem) {
+    .menu-toggle,
+    .nav-cta {
+      display: none;
+    }
+
+    .logo-name {
+      font-size: 1.15rem;
+    }
+
+    .logo-role {
+      font-size: 0.82rem;
+    }
+
+    .logo img {
+      width: 3.15rem;
+      height: 3.15rem;
+    }
+
+    .site-nav {
+      display: block;
+      position: static;
+      inset: auto;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
     ul {
-      align-items: flex-start;
-      flex-direction: column;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    nav a {
+      padding: 0.5rem 0.85rem;
+      font-size: var(--text-sm);
+      white-space: nowrap;
+    }
+
+    nav a[aria-current="page"] {
+      background: transparent;
+      box-shadow: inset 0 -2px 0 var(--color-lavender-dark);
+      border-radius: 0;
+    }
+
+    .desktop-cta {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .header-inner {
+      gap: var(--space-6);
     }
   }
 </style>

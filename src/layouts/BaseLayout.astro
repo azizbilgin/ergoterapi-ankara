@@ -1,31 +1,66 @@
 ---
+import "@fontsource/libre-baskerville/latin-400.css";
+import "@fontsource/libre-baskerville/latin-ext-400.css";
+import "@fontsource/libre-baskerville/latin-700.css";
+import "@fontsource/libre-baskerville/latin-ext-700.css";
+import "@fontsource/source-sans-3/latin-400.css";
+import "@fontsource/source-sans-3/latin-ext-400.css";
+import "@fontsource/source-sans-3/latin-600.css";
+import "@fontsource/source-sans-3/latin-ext-600.css";
+import "@fontsource/source-sans-3/latin-700.css";
+import "@fontsource/source-sans-3/latin-ext-700.css";
 import "../styles/global.css";
 import { SITE } from "../consts";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import MobileCtaBar from "../components/MobileCtaBar.astro";
 
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  imageAlt?: string;
+  ogType?: "website" | "article";
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title = SITE.title, description = SITE.description } = Astro.props;
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  image = "/media/hero-premium.jpg",
+  imageAlt = "Ankara Ostim’deki ergoterapi salonu",
+  ogType = "website",
+  jsonLd,
+} = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const ogImageUrl = new URL(image, Astro.site ?? SITE.url).href;
 
 const localBusiness = {
-  "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: SITE.name,
   telephone: SITE.phoneTel,
   url: SITE.url,
+  image: [
+    new URL("/media/hero-premium.jpg", SITE.url).href,
+    new URL("/media/room-1.jpg", SITE.url).href,
+    new URL("/media/room-2.jpg", SITE.url).href,
+  ],
   address: {
     "@type": "PostalAddress",
-    streetAddress: SITE.address,
+    streetAddress: "Prestij Plaza, Ostim",
+    postalCode: "06510",
     addressLocality: "Yenimahalle",
     addressRegion: "Ankara",
     addressCountry: "TR",
   },
   sameAs: [SITE.instagram],
+};
+
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schemaGraph = {
+  "@context": "https://schema.org",
+  "@graph": [localBusiness, ...extraNodes],
 };
 ---
 <!doctype html>
@@ -36,25 +71,29 @@ const localBusiness = {
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content={SITE.name} />
-    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <Header />
-    <main class="page">
+    <main class="site-main">
       <slot />
     </main>
     <Footer />
+    <MobileCtaBar />
   </body>
 </html>
 
@@ -65,9 +104,9 @@ const localBusiness = {
     flex-direction: column;
   }
 
-  .page {
-    width: min(100% - 2rem, 72rem);
-    margin-inline: auto;
+  .site-main {
     flex: 1;
+    width: 100%;
+    min-width: 0;
   }
 </style>

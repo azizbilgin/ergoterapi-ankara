@@ -1,37 +1,183 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import MediaImg from "../../components/MediaImg.astro";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
 const dateFmt = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" });
+
+const covers: Record<string, { src: string; alt: string }> = {
+  "duyu-butunleme-nedir": {
+    src: "/media/room-2.jpg",
+    alt: "Duyusal salıncak ve top havuzu bulunan terapi salonu",
+  },
+  "ankara-cocuk-ergoterapisi": {
+    src: "/media/room-1.jpg",
+    alt: "Tırmanma çerçevesi ve yumuşak oyun alanı",
+  },
+};
 ---
-<BaseLayout title="Blog | Ergoterapist Aslı Değirmenci" description="Çocuk ergoterapisi, duyu bütünleme ve aile desteği üzerine bilgilendirici yazılar.">
-  <section class="block">
-    <h1>Blog</h1>
-    <p class="lead">Çocuk ergoterapisi ve gelişim üzerine bilgilendirici yazılar.</p>
-    <ul class="posts">
-      {posts.map((post) => (
-        <li>
-          <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
-          <h2><a href={`/blog/${post.id.replace(/\.mdx?$/, "")}/`}>{post.data.title}</a></h2>
-          <p>{post.data.description}</p>
-        </li>
-      ))}
-    </ul>
+<BaseLayout
+  title="Blog | Ergoterapist Aslı Değirmenci"
+  description="Çocuk ergoterapisi, duyu bütünleme ve aile desteği üzerine bilgilendirici yazılar."
+  image="/media/room-2.jpg"
+  imageAlt="Duyusal salıncak ve top havuzu bulunan terapi salonu"
+>
+  <header class="page-hero container">
+    <p class="eyebrow">Blog</p>
+    <h1>Bilgilendirici yazılar</h1>
+    <p class="intro">Çocuk ergoterapisi ve gelişim üzerine sade, iddiasız içerikler.</p>
+  </header>
+
+  <section class="posts container" aria-label="Blog yazıları">
+    {posts.map((post) => {
+      const slug = post.id.replace(/\.mdx?$/, "");
+      const cover = covers[slug] ?? {
+        src: "/media/room-6.jpg",
+        alt: "Ergoterapi klinik alanından bir görünüm",
+      };
+      return (
+        <article class="post-card">
+          <a class="cover" href={`/blog/${slug}/`}>
+            <MediaImg
+              src={cover.src}
+              alt={cover.alt}
+              width={1200}
+              height={800}
+              sizes="(max-width: 48rem) 100vw, 40rem"
+            />
+          </a>
+          <div class="body">
+            <p class="meta">
+              <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
+              <span aria-hidden="true">·</span>
+              <span>Rehber</span>
+            </p>
+            <h2>
+              <a href={`/blog/${slug}/`}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+            <a class="read" href={`/blog/${slug}/`}>Yazıyı oku</a>
+          </div>
+        </article>
+      );
+    })}
   </section>
 </BaseLayout>
 
 <style>
-  .block { padding: 2.5rem 0 3rem; max-width: 42rem; }
-  h1 { font-family: var(--font-display); color: var(--color-navy); margin: 0 0 0.5rem; }
-  .lead { margin: 0 0 2rem; }
-  .posts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.75rem; }
-  time { font-size: 0.875rem; color: var(--color-navy); opacity: 0.75; }
-  h2 { font-family: var(--font-display); font-size: 1.35rem; margin: 0.25rem 0 0.5rem; }
-  h2 a { color: var(--color-navy); text-decoration: none; }
-  h2 a:hover { text-decoration: underline; }
-  p { margin: 0; }
+  .page-hero {
+    padding: var(--space-12) 0 var(--space-8);
+    max-width: min(100% - var(--space-6), 44rem);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-3xl);
+    margin: 0 0 var(--space-4);
+    line-height: var(--leading-tight);
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .posts {
+    display: grid;
+    gap: var(--space-10);
+    padding: 0 0 var(--space-20);
+  }
+
+  .post-card {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .cover {
+    display: block;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .cover img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    filter: saturate(0.88);
+    transition: transform 0.35s ease;
+  }
+
+  .cover:hover img {
+    transform: scale(1.02);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  h2 {
+    margin: 0 0 var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+  }
+
+  h2 a {
+    color: var(--color-navy);
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    color: var(--color-lavender-dark);
+  }
+
+  .body p {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  .read {
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .read:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 48rem) {
+    .page-hero {
+      padding-top: var(--space-16);
+      width: min(100% - var(--space-8), var(--container));
+      max-width: 44rem;
+      margin-inline: auto;
+    }
+
+    .post-card {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .post-card:nth-child(even) {
+      direction: rtl;
+    }
+
+    .post-card:nth-child(even) > * {
+      direction: ltr;
+    }
+  }
 </style>

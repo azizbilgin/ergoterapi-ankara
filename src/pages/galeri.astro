@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaButtons from "../components/CtaButtons.astro";
+import GalleryLightbox from "../components/GalleryLightbox.astro";
+import { GALLERY_PHOTOS } from "../consts";
+---
+<BaseLayout
+  title="Galeri | Ergoterapist Aslı Değirmenci"
+  description="Ankara Ostim’deki ergoterapi kliniğinden fotoğraflar."
+  image="/media/room-1.jpg"
+  imageAlt="Duyu bütünleme odası: tırmanma çerçevesi, salıncak ve yumuşak oyun alanı"
+>
+  <header class="page-hero container">
+    <p class="eyebrow">Galeri</p>
+    <h1>Kliniğimizden kareler</h1>
+    <p class="intro">
+      Duyu bütünleme salonu, oyun alanları ve çalışma köşelerinden gerçek klinik fotoğrafları.
+      Görselleri büyütmek için üzerine tıklayın.
+    </p>
+  </header>
+
+  <section class="gallery-wrap container" aria-label="Klinik fotoğraf galerisi">
+    <GalleryLightbox photos={GALLERY_PHOTOS} />
+  </section>
+
+  <section class="closing container">
+    <p><a class="text-link" href="/videolar">Videoları izle</a></p>
+    <CtaButtons />
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: var(--space-12) 0 var(--space-8);
+    max-width: min(100% - var(--space-6), 44rem);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-3xl);
+    margin: 0 0 var(--space-4);
+    line-height: var(--leading-tight);
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .gallery-wrap {
+    padding-bottom: var(--space-10);
+  }
+
+  .closing {
+    padding: 0 0 var(--space-20);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .text-link {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 48rem) {
+    .page-hero {
+      padding-top: var(--space-16);
+      width: min(100% - var(--space-8), var(--container));
+      max-width: 44rem;
+      margin-inline: auto;
+    }
+  }
+</style>

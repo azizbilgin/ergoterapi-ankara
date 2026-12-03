@@ -9,30 +9,32 @@ const { variant = "inline" } = Astro.props;
 ---
 
 <div class:list={["cta", variant]}>
-  <a class="cta-phone" href={`tel:${SITE.phoneTel}`}>Ara</a>
-  <a class="cta-wa" href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  <a class="cta-phone" href={`tel:${SITE.phoneTel}`} aria-label={`Telefonla ara: ${SITE.phoneDisplay}`}>Ara</a>
+  <a class="cta-wa" href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın">WhatsApp</a>
 </div>
 
 <style>
   .cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: var(--space-3);
   }
 
   .cta a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.75rem 1.25rem;
+    padding: 0.85rem 1.35rem;
     text-decoration: none;
     font-weight: 600;
-    border-radius: 0.35rem;
-    transition: transform 0.2s ease, opacity 0.2s ease;
+    font-size: var(--text-sm);
+    border-radius: var(--radius-sm);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .cta a:hover {
     transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
   }
 
   .cta-phone {
@@ -40,22 +42,36 @@ const { variant = "inline" } = Astro.props;
     color: #fff;
   }
 
+  .cta-phone:hover {
+    background: color-mix(in srgb, var(--color-lavender-dark) 88%, black);
+  }
+
   .cta-wa {
-    background: var(--color-green);
-    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-green) 78%, white);
+    color: var(--color-navy);
+    border: 1px solid color-mix(in srgb, var(--color-green) 55%, transparent);
   }
 
   .compact {
     flex-wrap: nowrap;
-    gap: 0.5rem;
+    gap: var(--space-2);
   }
 
   .compact a {
-    padding: 0.45rem 0.9rem;
-    font-size: 0.9rem;
+    padding: 0.55rem 0.95rem;
+    font-size: var(--text-xs);
   }
 
   .hero a {
-    min-width: 8rem;
+    min-width: 8.5rem;
+    padding: 0.95rem 1.5rem;
+    font-size: var(--text-base);
+  }
+
+  @media (max-width: 40rem) {
+    .cta:not(.compact) a {
+      flex: 1 1 calc(50% - var(--space-2));
+      text-align: center;
+    }
   }
 </style>

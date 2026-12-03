@@ -1,0 +1,239 @@
+---
+import { GALLERY_PHOTOS } from "../consts";
+import MediaImg from "./MediaImg.astro";
+
+type GalleryPhoto = { readonly src: string; readonly alt: string };
+
+interface Props {
+  photos?: readonly GalleryPhoto[];
+}
+
+const { photos = GALLERY_PHOTOS } = Astro.props;
+---
+
+<div class="slider" data-photo-slider>
+  <div class="viewport" aria-roledescription="carousel" aria-label="Klinik fotoğrafları">
+    <ul class="track">
+      {photos.map((photo, index) => (
+        <li class="slide" data-slide={index} aria-hidden={index === 0 ? "false" : "true"}>
+          <MediaImg
+            src={photo.src}
+            alt={photo.alt}
+            width={1200}
+            height={900}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchpriority={index === 0 ? "high" : undefined}
+            sizes="(max-width: 48rem) 100vw, min(72rem, 90vw)"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="nav prev" data-prev aria-label="Önceki fotoğraf">‹</button>
+    <div class="dots" role="tablist" aria-label="Slayt seçimi">
+      {photos.map((_, index) => (
+        <button
+          type="button"
+          class:list={["dot", { active: index === 0 }]}
+          data-dot={index}
+          aria-label={`Fotoğraf ${index + 1}`}
+          aria-current={index === 0 ? "true" : undefined}
+        />
+      ))}
+    </div>
+    <button type="button" class="nav next" data-next aria-label="Sonraki fotoğraf">›</button>
+  </div>
+</div>
+
+<script>
+  function initSliders() {
+    document.querySelectorAll<HTMLElement>("[data-photo-slider]").forEach((root) => {
+      if (root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-slide]"));
+      const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-dot]"));
+      const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
+      const next = root.querySelector<HTMLButtonElement>("[data-next]");
+      if (!slides.length) return;
+
+      let index = 0;
+      let timer: number | undefined;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const show = (nextIndex: number) => {
+        index = (nextIndex + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === index;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", active ? "false" : "true");
+        });
+        dots.forEach((dot, i) => {
+          const active = i === index;
+          dot.classList.toggle("active", active);
+          if (active) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+      };
+
+      const start = () => {
+        if (reduceMotion || slides.length < 2) return;
+        stop();
+        timer = window.setInterval(() => show(index + 1), 4500);
+      };
+
+      const stop = () => {
+        if (timer) window.clearInterval(timer);
+        timer = undefined;
+      };
+
+      prev?.addEventListener("click", () => {
+        show(index - 1);
+        start();
+      });
+      next?.addEventListener("click", () => {
+        show(index + 1);
+        start();
+      });
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          show(Number(dot.dataset.dot));
+          start();
+        });
+      });
+
+      root.addEventListener("mouseenter", stop);
+      root.addEventListener("mouseleave", start);
+      root.addEventListener("focusin", stop);
+      root.addEventListener("focusout", start);
+
+      let touchX = 0;
+      root.addEventListener(
+        "touchstart",
+        (e) => {
+          touchX = e.changedTouches[0]?.clientX ?? 0;
+          stop();
+        },
+        { passive: true },
+      );
+      root.addEventListener(
+        "touchend",
+        (e) => {
+          const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX;
+          if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+          start();
+        },
+        { passive: true },
+      );
+
+      show(0);
+      start();
+    });
+  }
+
+  initSliders();
+  document.addEventListener("astro:page-load", initSliders);
+</script>
+
+<style>
+  .slider {
+    width: 100%;
+  }
+
+  .viewport {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(74, 88, 112, 0.12);
+    background: #efe6d8;
+  }
+
+  .track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .slide {
+    display: none;
+    margin: 0;
+  }
+
+  .slide.is-active {
+    display: block;
+    animation: fade 0.45s ease;
+  }
+
+  .slide img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .nav,
+  .dot {
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .nav {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: var(--color-navy);
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+  }
+
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-navy) 25%, white);
+  }
+
+  .dot.active {
+    background: var(--color-lavender-dark);
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide.is-active {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .slide img {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

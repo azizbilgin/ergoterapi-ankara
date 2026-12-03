@@ -2,6 +2,8 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaButtons from "../../components/CtaButtons.astro";
+import MediaImg from "../../components/MediaImg.astro";
+import { SITE } from "../../consts";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -14,26 +16,253 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 const dateFmt = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" });
+const slug = post.id.replace(/\.mdx?$/, "");
+
+const covers: Record<string, { src: string; alt: string }> = {
+  "duyu-butunleme-nedir": {
+    src: "/media/room-2.jpg",
+    alt: "Duyusal salıncak ve top havuzu bulunan terapi salonu",
+  },
+  "ankara-cocuk-ergoterapisi": {
+    src: "/media/room-1.jpg",
+    alt: "Tırmanma çerçevesi ve yumuşak oyun alanı",
+  },
+};
+
+const cover = covers[slug] ?? {
+  src: "/media/room-6.jpg",
+  alt: "Ergoterapi klinik alanından bir görünüm",
+};
+
+const related = (await getCollection("blog", ({ data }) => !data.draft))
+  .filter((p) => p.id !== post.id)
+  .slice(0, 2);
+
+const canonicalUrl = new URL(`/blog/${slug}/`, SITE.url).href;
+const articleLd = {
+  "@type": "Article",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  image: new URL(cover.src, SITE.url).href,
+  author: {
+    "@type": "Person",
+    name: SITE.name,
+  },
+  publisher: {
+    "@type": "Organization",
+    name: SITE.name,
+    url: SITE.url,
+  },
+  mainEntityOfPage: canonicalUrl,
+};
 ---
-<BaseLayout title={`${post.data.title} | Ergoterapist Aslı Değirmenci`} description={post.data.description}>
-  <article class="block">
-    <a class="back" href="/blog/">← Tüm yazılar</a>
-    <h1>{post.data.title}</h1>
-    <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
-    <div class="prose">
+<BaseLayout
+  title={`${post.data.title} | Ergoterapist Aslı Değirmenci`}
+  description={post.data.description}
+  image={cover.src}
+  imageAlt={cover.alt}
+  ogType="article"
+  jsonLd={articleLd}
+>
+  <article class="article">
+    <header class="article-hero container">
+      <a class="back" href="/blog/">← Tüm yazılar</a>
+      <p class="meta">
+        <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>Rehber</span>
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="dek">{post.data.description}</p>
+    </header>
+
+    <figure class="cover container">
+      <MediaImg
+        src={cover.src}
+        alt={cover.alt}
+        width={1600}
+        height={1000}
+        loading="eager"
+        fetchpriority="high"
+        sizes="(max-width: 48rem) 100vw, min(72rem, 92vw)"
+      />
+    </figure>
+
+    <div class="prose container">
       <Content />
     </div>
-    <CtaButtons />
+
+    <div class="article-cta container">
+      <CtaButtons />
+    </div>
   </article>
+
+  {related.length > 0 && (
+    <aside class="related container" aria-labelledby="related-heading">
+      <h2 id="related-heading">İlgili yazılar</h2>
+      <ul>
+        {related.map((item) => {
+          const itemSlug = item.id.replace(/\.mdx?$/, "");
+          return (
+            <li>
+              <a href={`/blog/${itemSlug}/`}>{item.data.title}</a>
+              <p>{item.data.description}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </aside>
+  )}
 </BaseLayout>
 
 <style>
-  .block { padding: 2.5rem 0 3rem; max-width: 42rem; }
-  .back { display: inline-block; margin-bottom: 1rem; color: var(--color-navy); }
-  h1 { font-family: var(--font-display); color: var(--color-navy); margin: 0 0 0.5rem; }
-  time { font-size: 0.875rem; color: var(--color-navy); opacity: 0.75; }
-  .prose { margin: 1.5rem 0 2rem; line-height: 1.7; }
-  .prose :global(h2) { font-family: var(--font-display); color: var(--color-navy); margin: 2rem 0 0.5rem; font-size: 1.35rem; }
-  .prose :global(ul) { padding-left: 1.25rem; }
-  .prose :global(a) { color: var(--color-navy); }
+  .article-hero {
+    padding: var(--space-12) 0 var(--space-6);
+    max-width: min(100% - var(--space-6), 44rem);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-5);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-lavender-dark);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-4);
+  }
+
+  .dek {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .cover {
+    margin: 0 auto var(--space-10);
+  }
+
+  .cover img {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    filter: saturate(0.88);
+  }
+
+  .prose {
+    max-width: min(100% - var(--space-6), 42rem);
+    margin-inline: auto;
+    padding-bottom: var(--space-8);
+    color: var(--color-text);
+    font-size: var(--text-base);
+    line-height: 1.75;
+  }
+
+  .prose :global(h2) {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    margin: var(--space-10) 0 var(--space-3);
+    font-size: var(--text-2xl);
+  }
+
+  .prose :global(p) {
+    margin: 0 0 var(--space-4);
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.25rem;
+    margin: 0 0 var(--space-4);
+  }
+
+  .prose :global(li) {
+    margin-bottom: var(--space-2);
+  }
+
+  .prose :global(a) {
+    color: var(--color-lavender-dark);
+    font-weight: 600;
+  }
+
+  .article-cta {
+    max-width: min(100% - var(--space-6), 42rem);
+    margin: 0 auto var(--space-16);
+  }
+
+  .related {
+    padding: 0 0 var(--space-20);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-10);
+  }
+
+  .related h2 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-2xl);
+    margin: 0 0 var(--space-6);
+  }
+
+  .related ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .related a {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--color-navy);
+    text-decoration: none;
+  }
+
+  .related a:hover {
+    color: var(--color-lavender-dark);
+  }
+
+  .related p {
+    margin: var(--space-2) 0 0;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .article-hero {
+      padding-top: var(--space-16);
+      width: min(100% - var(--space-8), var(--container));
+      max-width: 44rem;
+      margin-inline: auto;
+    }
+
+    .cover {
+      width: min(100% - var(--space-8), var(--container));
+    }
+
+    .related ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-8);
+    }
+  }
+
+  @media (max-width: 47.98rem) {
+    .cover img {
+      aspect-ratio: 16 / 10;
+    }
+  }
 </style>

@@ -5,13 +5,18 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="footer-inner">
+  <div class="footer-inner container">
     <address>
       <strong>{SITE.name}</strong>
       <span>{SITE.address}</span>
       <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
       <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
     </address>
+    <nav class="legal" aria-label="Yasal bilgilendirme">
+      <a href="/kvkk/">KVKK Aydınlatma</a>
+      <a href="/gizlilik/">Gizlilik</a>
+      <a href="/iletisim/">İletişim</a>
+    </nav>
     <small>© {year} {SITE.name}. Tüm hakları saklıdır.</small>
   </div>
 </footer>
@@ -24,25 +29,44 @@ const year = new Date().getFullYear();
   }
 
   .footer-inner {
-    width: min(100% - 2rem, 72rem);
-    margin-inline: auto;
-    padding-block: 2rem;
+    padding-block: var(--space-10);
     display: grid;
-    gap: 1.25rem;
+    gap: var(--space-5);
   }
 
   address {
     display: grid;
-    gap: 0.35rem;
+    gap: var(--space-2);
     font-style: normal;
   }
 
   address span {
     max-width: 32rem;
+    color: color-mix(in srgb, white 82%, transparent);
   }
 
   a {
     width: fit-content;
     color: #fff;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .legal a {
+    font-size: var(--text-sm);
+    color: color-mix(in srgb, white 88%, transparent);
+  }
+
+  small {
+    color: color-mix(in srgb, white 70%, transparent);
   }
 </style>

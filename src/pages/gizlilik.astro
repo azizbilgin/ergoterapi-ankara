@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+---
+<BaseLayout
+  title="Gizlilik Politikası | Ergoterapist Aslı Değirmenci"
+  description="Gizlilik politikası sayfası. Onaylı metin yayınlandığında burada yer alacaktır."
+>
+  <article class="legal container">
+    <p class="eyebrow">Yasal bilgilendirme</p>
+    <h1>Gizlilik Politikası</h1>
+    <p>
+      Bu sayfa, site ziyaretçilerine yönelik gizlilik politikası metni için ayrılmıştır.
+    </p>
+    <p>
+      Onaylanmış gizlilik politikası henüz eklenmemiştir. Metin hazırlanıp onaylandığında burada yayınlanacaktır.
+      İletişim için {SITE.phoneDisplay} veya
+      <a href="/iletisim/">iletişim sayfası</a> kullanılabilir.
+    </p>
+    <p>
+      Bu sitede zorunlu olmayan çerez veya üçüncü taraf takip sistemi kullanılmamaktadır.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal {
+    padding: var(--space-12) 0 var(--space-20);
+    max-width: min(100% - var(--space-6), 42rem);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-5);
+  }
+
+  p {
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .legal {
+      padding-top: var(--space-16);
+      width: min(100% - var(--space-8), var(--container));
+      max-width: 42rem;
+      margin-inline: auto;
+    }
+  }
+</style>

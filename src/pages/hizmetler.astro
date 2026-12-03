@@ -1,23 +1,168 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaButtons from "../components/CtaButtons.astro";
-import ServiceList from "../components/ServiceList.astro";
+import MediaImg from "../components/MediaImg.astro";
+import { SERVICE_CATEGORIES } from "../consts";
 ---
-<BaseLayout title="Hizmetler | Ergoterapist Aslı Değirmenci" description="Ankara Ostim’de çocuklara yönelik ergoterapi hizmetleri: duyu bütünleme, okula hazırlık, günlük yaşam becerileri ve aile eğitimi.">
-  <section class="block">
-    <h1>Hizmetler</h1>
-    <p class="intro">Çocuğun yaşına ve ihtiyaçlarına göre planlanan, oyun temelli ve aileyi sürece dahil eden ergoterapi çalışmaları.</p>
-    <ServiceList />
+<BaseLayout
+  title="Hizmetler | Ergoterapist Aslı Değirmenci"
+  description="Ankara Ostim’de çocuklara yönelik ergoterapi hizmetleri: duyu bütünleme, okula hazırlık, günlük yaşam becerileri ve aile eğitimi."
+  image="/media/room-1.jpg"
+  imageAlt="Tırmanma çerçevesi ve yumuşak oyun alanı"
+>
+  <header class="page-hero container">
+    <p class="eyebrow">Hizmetler</p>
+    <h1>Çocuğun ihtiyacına göre planlanan ergoterapi alanları</h1>
+    <p class="intro">
+      Çocuğun yaşına ve ihtiyaçlarına göre planlanan, oyun temelli ve aileyi sürece dahil eden çalışmalar.
+      Aşağıdaki kategoriler mevcut hizmet listemizin tamamını kapsar.
+    </p>
+  </header>
+
+  <div class="categories container">
+    {SERVICE_CATEGORIES.map((category, index) => (
+      <article class:list={["category", index % 2 === 1 && "category-alt"]}>
+        <figure class="category-media">
+          <MediaImg
+            src={category.image}
+            alt={category.imageAlt}
+            width={1200}
+            height={900}
+            sizes="(max-width: 64rem) 100vw, 40rem"
+          />
+        </figure>
+        <div class="category-copy">
+          <h2>{category.title}</h2>
+          <p>{category.description}</p>
+          <ul>
+            {category.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <CtaButtons />
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="closing container">
     <h2>Randevu ve bilgi</h2>
     <p>Çocuğunuz için bilgi almak veya randevu planlamak üzere bize ulaşabilirsiniz.</p>
-    <CtaButtons />
+    <CtaButtons variant="hero" />
   </section>
 </BaseLayout>
 
 <style>
-  .block { padding: 2.5rem 0 3rem; }
-  h1, h2 { font-family: var(--font-display); color: var(--color-navy); }
-  h1 { margin: 0 0 0.75rem; }
-  h2 { margin: 2.5rem 0 0.75rem; font-size: 1.4rem; }
-  .intro { max-width: 40rem; margin: 0 0 1.5rem; }
+  .page-hero {
+    padding: var(--space-12) 0 var(--space-8);
+    max-width: min(100% - var(--space-6), 48rem);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-3xl);
+    line-height: var(--leading-tight);
+    margin: 0 0 var(--space-4);
+  }
+
+  .intro {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .categories {
+    display: grid;
+    gap: var(--space-16);
+    padding: var(--space-8) 0 var(--space-12);
+  }
+
+  .category {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    min-width: 0;
+  }
+
+  .category-media {
+    margin: 0;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+
+  .category-media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    filter: saturate(0.88);
+  }
+
+  .category-copy h2 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-2xl);
+    margin: 0 0 var(--space-3);
+  }
+
+  .category-copy p {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  .category-copy ul {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+  }
+
+  .category-copy li {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-navy);
+    font-weight: 600;
+  }
+
+  .closing {
+    padding: var(--space-8) 0 var(--space-20);
+    max-width: min(100% - var(--space-6), 40rem);
+  }
+
+  .closing h2 {
+    font-family: var(--font-display);
+    color: var(--color-navy);
+    font-size: var(--text-2xl);
+    margin: 0 0 var(--space-3);
+  }
+
+  .closing p {
+    margin: 0 0 var(--space-6);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .page-hero {
+      padding-top: var(--space-16);
+      max-width: min(100% - var(--space-8), 48rem);
+      margin-inline: auto;
+      width: min(100% - var(--space-8), var(--container));
+    }
+
+    .category {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-10);
+    }
+
+    .category-alt {
+      direction: rtl;
+    }
+
+    .category-alt > * {
+      direction: ltr;
+    }
+
+    .category-media img {
+      aspect-ratio: 5 / 4;
+      min-height: 22rem;
+    }
+  }
 </style>
