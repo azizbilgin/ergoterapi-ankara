@@ -24,13 +24,18 @@ const {
 const webpSrc = src.replace(/\.(jpe?g|png)$/i, ".webp");
 const hasWebp = webpSrc !== src;
 const decoding = loading === "eager" ? "sync" : "async";
+const responsiveSizes =
+  sizes ?? "(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px";
+
+const imgClass = ["block h-auto w-full max-w-full", className].filter(Boolean).join(" ");
 ---
 
 {
   hasWebp ? (
-    <picture class={className}>
-      <source srcset={webpSrc} type="image/webp" sizes={sizes} />
+    <picture class:list={["contents", className]}>
+      <source srcset={webpSrc} type="image/webp" sizes={responsiveSizes} />
       <img
+        class={imgClass}
         src={src}
         alt={alt}
         width={width}
@@ -38,12 +43,12 @@ const decoding = loading === "eager" ? "sync" : "async";
         loading={loading}
         fetchpriority={fetchpriority}
         decoding={decoding}
-        sizes={sizes}
+        sizes={responsiveSizes}
       />
     </picture>
   ) : (
     <img
-      class={className}
+      class={imgClass}
       src={src}
       alt={alt}
       width={width}
@@ -51,13 +56,7 @@ const decoding = loading === "eager" ? "sync" : "async";
       loading={loading}
       fetchpriority={fetchpriority}
       decoding={decoding}
-      sizes={sizes}
+      sizes={responsiveSizes}
     />
   )
 }
-
-<style>
-  picture {
-    display: contents;
-  }
-</style>

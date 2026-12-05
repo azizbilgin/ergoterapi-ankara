@@ -6,72 +6,50 @@ interface Props {
 }
 
 const { variant = "inline" } = Astro.props;
+
+const wrapClass = [
+  "flex w-full flex-col gap-3 md:w-auto md:flex-row md:flex-wrap",
+  variant === "compact" && "w-auto flex-row flex-wrap gap-2",
+];
+
+const linkBase =
+  "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] font-semibold no-underline transition-[transform,background-color,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[var(--shadow-sm)]";
+
+const sizeClass =
+  variant === "compact"
+    ? "w-auto shrink-0 px-3 py-[0.45rem] text-[length:var(--text-xs)]"
+    : variant === "hero"
+      ? "w-full px-6 py-[0.95rem] text-[length:var(--text-base)] md:w-auto md:min-w-[8.5rem]"
+      : "w-full px-[1.35rem] py-[0.85rem] text-[length:var(--text-sm)] md:w-auto md:min-w-[8.5rem]";
+
+const phoneClass = [
+  linkBase,
+  sizeClass,
+  "bg-brand-primary !text-white hover:bg-[color-mix(in_srgb,var(--color-lavender-dark)_88%,black)]",
+];
+
+const waClass = [
+  linkBase,
+  sizeClass,
+  "border border-[color-mix(in_srgb,var(--color-green)_55%,transparent)] bg-[color-mix(in_srgb,var(--color-green)_78%,white)] text-brand-secondary",
+];
 ---
 
-<div class:list={["cta", variant]}>
-  <a class="cta-phone" href={`tel:${SITE.phoneTel}`} aria-label={`Telefonla ara: ${SITE.phoneDisplay}`}>Ara</a>
-  <a class="cta-wa" href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın">WhatsApp</a>
+<div class:list={wrapClass}>
+  <a
+    class:list={phoneClass}
+    href={`tel:${SITE.phoneTel}`}
+    aria-label={`Telefonla ara: ${SITE.phoneDisplay}`}
+  >
+    Ara
+  </a>
+  <a
+    class:list={waClass}
+    href={SITE.whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp ile yazın"
+  >
+    WhatsApp
+  </a>
 </div>
-
-<style>
-  .cta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .cta a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.85rem 1.35rem;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: var(--text-sm);
-    border-radius: var(--radius-sm);
-    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .cta a:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .cta-phone {
-    background: var(--color-lavender-dark);
-    color: #fff;
-  }
-
-  .cta-phone:hover {
-    background: color-mix(in srgb, var(--color-lavender-dark) 88%, black);
-  }
-
-  .cta-wa {
-    background: color-mix(in srgb, var(--color-green) 78%, white);
-    color: var(--color-navy);
-    border: 1px solid color-mix(in srgb, var(--color-green) 55%, transparent);
-  }
-
-  .compact {
-    flex-wrap: nowrap;
-    gap: var(--space-2);
-  }
-
-  .compact a {
-    padding: 0.55rem 0.95rem;
-    font-size: var(--text-xs);
-  }
-
-  .hero a {
-    min-width: 8.5rem;
-    padding: 0.95rem 1.5rem;
-    font-size: var(--text-base);
-  }
-
-  @media (max-width: 40rem) {
-    .cta:not(.compact) a {
-      flex: 1 1 calc(50% - var(--space-2));
-      text-align: center;
-    }
-  }
-</style>

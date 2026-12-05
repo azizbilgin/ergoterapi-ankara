@@ -8,26 +8,15 @@ interface Props {
 const { items = SERVICES } = Astro.props;
 ---
 
-<ul class="service-list">
-  {items.map((item) => <li>{item}</li>)}
+<ul class="service-list m-0 list-none columns-2 p-0 [column-width:18rem] [column-gap:2rem]">
+  {items.map((item) => (
+    <li class="relative break-inside-avoid border-b border-[rgba(74,88,112,0.15)] py-[0.6rem] pr-0 pl-5">
+      {item}
+    </li>
+  ))}
 </ul>
 
 <style>
-  .service-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    columns: 2 18rem;
-    column-gap: 2rem;
-  }
-
-  .service-list li {
-    break-inside: avoid;
-    padding: 0.6rem 0 0.6rem 1.25rem;
-    border-bottom: 1px solid rgba(74, 88, 112, 0.15);
-    position: relative;
-  }
-
   .service-list li::before {
     content: "";
     position: absolute;

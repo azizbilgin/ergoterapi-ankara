@@ -3,65 +3,130 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaButtons from "../components/CtaButtons.astro";
 import MediaImg from "../components/MediaImg.astro";
 import { SITE, MAP_URL } from "../consts";
+
+const pageH1 =
+  "m-0 mb-4 break-words font-display text-[clamp(1.75rem,5vw,2.95rem)] leading-[var(--leading-tight)] text-brand-secondary";
 ---
+
 <BaseLayout
   title="İletişim | Ergoterapist Aslı Değirmenci"
   description="Ergoterapist Aslı Değirmenci iletişim: telefon, WhatsApp, adres ve harita. Prestij Plaza, Ostim, Yenimahalle / Ankara."
   image="/media/room-7.jpg"
   imageAlt="Ergoterapi klinik odasından bir görünüm"
 >
-  <header class="page-hero container">
+  <header class="container max-w-[40rem] pt-10 pb-8 md:pt-16">
     <p class="eyebrow">İletişim</p>
-    <h1>Bize ulaşın</h1>
-    <p class="intro">
+    <h1 class={pageH1}>Bize ulaşın</h1>
+    <p class="mb-6 text-[clamp(1.125rem,2.2vw,var(--text-lg))] text-brand-text-muted">
       Randevu ve bilgi için telefon veya WhatsApp üzerinden yazabilirsiniz.
     </p>
     <CtaButtons variant="hero" />
   </header>
 
-  <section class="panel container">
-    <div class="details">
-      <dl>
+  <section
+    class="container grid items-start gap-8 pb-16 md:grid-cols-2 md:gap-12"
+  >
+    <div>
+      <dl class="m-0 grid gap-5">
         <div>
-          <dt>Telefon</dt>
-          <dd><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a></dd>
-        </div>
-        <div>
-          <dt>WhatsApp</dt>
-          <dd>
-            <a href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp ile yazın</a>
+          <dt
+            class="mb-1 text-[length:var(--text-sm)] font-bold tracking-[var(--tracking-wide)] text-brand-primary uppercase"
+          >
+            Telefon
+          </dt>
+          <dd class="m-0 break-words text-[clamp(1.125rem,2vw,var(--text-lg))] text-brand-secondary">
+            <a
+              class="inline-flex min-h-11 items-center font-semibold text-brand-secondary no-underline hover:underline"
+              href={`tel:${SITE.phoneTel}`}
+            >
+              {SITE.phoneDisplay}
+            </a>
           </dd>
         </div>
         <div>
-          <dt>Adres</dt>
-          <dd>{SITE.address}</dd>
-        </div>
-        <div>
-          <dt>Instagram</dt>
-          <dd>
-            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">@ergoterapistaslidegirmenci</a>
+          <dt
+            class="mb-1 text-[length:var(--text-sm)] font-bold tracking-[var(--tracking-wide)] text-brand-primary uppercase"
+          >
+            WhatsApp
+          </dt>
+          <dd class="m-0 break-words text-[clamp(1.125rem,2vw,var(--text-lg))] text-brand-secondary">
+            <a
+              class="inline-flex min-h-11 items-center font-semibold text-brand-secondary no-underline hover:underline"
+              href={SITE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp ile yazın
+            </a>
           </dd>
         </div>
         <div>
-          <dt>Çalışma saatleri</dt>
-          <dd>Güncel saatler için Google İşletme Profili’ne bakın veya arayın.</dd>
+          <dt
+            class="mb-1 text-[length:var(--text-sm)] font-bold tracking-[var(--tracking-wide)] text-brand-primary uppercase"
+          >
+            Adres
+          </dt>
+          <dd class="m-0 break-words text-[clamp(1.125rem,2vw,var(--text-lg))] text-brand-secondary">
+            {SITE.address}
+          </dd>
+        </div>
+        <div>
+          <dt
+            class="mb-1 text-[length:var(--text-sm)] font-bold tracking-[var(--tracking-wide)] text-brand-primary uppercase"
+          >
+            Instagram
+          </dt>
+          <dd class="m-0 break-words text-[clamp(1.125rem,2vw,var(--text-lg))] text-brand-secondary">
+            <a
+              class="inline-flex min-h-11 items-center font-semibold text-brand-secondary no-underline hover:underline"
+              href={SITE.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @ergoterapistaslidegirmenci
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt
+            class="mb-1 text-[length:var(--text-sm)] font-bold tracking-[var(--tracking-wide)] text-brand-primary uppercase"
+          >
+            Çalışma saatleri
+          </dt>
+          <dd class="m-0 break-words text-[clamp(1.125rem,2vw,var(--text-lg))] text-brand-secondary">
+            Güncel saatler için Google İşletme Profili’ne bakın veya arayın.
+          </dd>
         </div>
       </dl>
     </div>
 
-    <aside class="map-card">
-      <h2>Yol tarifi</h2>
-      <p>Klinik Prestij Plaza, Ostim / Yenimahalle konumundadır.</p>
-      <a class="map-link" href={MAP_URL} target="_blank" rel="noopener noreferrer">
+    <aside
+      class="w-full max-w-full rounded-[var(--radius-xl)] bg-[color-mix(in_srgb,var(--color-bg-elevated)_80%,var(--color-lavender))] p-5 shadow-[var(--shadow-sm)] md:p-6"
+    >
+      <h2
+        class="m-0 mb-3 font-display text-[clamp(1.35rem,3vw,var(--text-2xl))] text-brand-secondary"
+      >
+        Yol tarifi
+      </h2>
+      <p class="m-0 mb-4 text-brand-text-muted">
+        Klinik Prestij Plaza, Ostim / Yenimahalle konumundadır.
+      </p>
+      <a
+        class="mb-5 inline-flex min-h-11 items-center font-bold no-underline hover:underline"
+        href={MAP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         Google Haritalar’da aç
       </a>
-      <figure>
+      <figure class="m-0 w-full overflow-hidden rounded-[var(--radius-lg)]">
         <MediaImg
+          class="map-img"
           src="/media/room-7.jpg"
           alt="Ergoterapi klinik odasından bir görünüm"
           width={1000}
           height={750}
-          sizes="(max-width: 64rem) 100vw, 28rem"
+          sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
         />
       </figure>
     </aside>
@@ -69,117 +134,14 @@ import { SITE, MAP_URL } from "../consts";
 </BaseLayout>
 
 <style>
-  .page-hero {
-    padding: var(--space-12) 0 var(--space-10);
-    max-width: min(100% - var(--space-6), 40rem);
-  }
-
-  h1 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-3xl);
-    margin: 0 0 var(--space-4);
-    line-height: var(--leading-tight);
-  }
-
-  .intro {
-    margin: 0 0 var(--space-6);
-    color: var(--color-text-muted);
-    font-size: var(--text-lg);
-  }
-
-  .panel {
-    display: grid;
-    gap: var(--space-8);
-    padding: 0 0 var(--space-20);
-    align-items: start;
-  }
-
-  dl {
-    margin: 0;
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  dt {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-lavender-dark);
-    margin-bottom: var(--space-1);
-  }
-
-  dd {
-    margin: 0;
-    color: var(--color-navy);
-    font-size: var(--text-lg);
-  }
-
-  dd a {
-    color: var(--color-navy);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  dd a:hover {
-    text-decoration: underline;
-  }
-
-  .map-card {
-    border-radius: var(--radius-xl);
-    padding: var(--space-6);
-    background: color-mix(in srgb, var(--color-bg-elevated) 80%, var(--color-lavender));
-    box-shadow: var(--shadow-sm);
-  }
-
-  .map-card h2 {
-    margin: 0 0 var(--space-3);
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-2xl);
-  }
-
-  .map-card p {
-    margin: 0 0 var(--space-4);
-    color: var(--color-text-muted);
-  }
-
-  .map-link {
-    display: inline-flex;
-    margin-bottom: var(--space-5);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .map-link:hover {
-    text-decoration: underline;
-  }
-
-  .map-card figure {
-    margin: 0;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .map-card img {
+  :global(.map-img img),
+  :global(img.map-img) {
     width: 100%;
+    max-width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     filter: saturate(0.88);
-  }
-
-  @media (min-width: 48rem) {
-    .page-hero {
-      padding-top: var(--space-16);
-      width: min(100% - var(--space-8), var(--container));
-      max-width: 40rem;
-      margin-inline: auto;
-    }
-
-    .panel {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: var(--space-12);
-    }
+    display: block;
   }
 </style>

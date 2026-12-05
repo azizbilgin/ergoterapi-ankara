@@ -21,22 +21,45 @@ function isActive(href: string) {
 }
 ---
 
-<header class="site-header">
-  <div class="header-inner container">
-    <a class="logo" href="/" aria-label={SITE.name}>
-      <picture>
+<header
+  class="sticky top-0 z-40 border-b border-[color:var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-elevated)_88%,transparent)] backdrop-blur-[14px]"
+>
+  <div
+    class="container relative flex min-h-[var(--header-height)] items-center gap-3 py-3 lg:gap-4"
+  >
+    <a
+      class="inline-flex min-w-0 shrink-0 items-center gap-3 text-brand-text no-underline"
+      href="/"
+      aria-label={SITE.name}
+    >
+      <picture class="shrink-0 leading-none">
         <source srcset="/logo.webp" type="image/webp" />
-        <img src="/logo.jpeg" alt="" width="56" height="56" decoding="async" />
+        <img
+          class="h-[2.85rem] w-[2.85rem] shrink-0 rounded-full border border-[color-mix(in_srgb,var(--color-lavender)_22%,transparent)] bg-brand-elevated object-cover object-center shadow-[var(--shadow-sm)] lg:h-[3.15rem] lg:w-[3.15rem]"
+          src="/logo.jpeg"
+          alt=""
+          width="56"
+          height="56"
+          decoding="async"
+        />
       </picture>
-      <span class="logo-text">
-        <span class="logo-name">Aslı Değirmenci</span>
-        <span class="logo-role">Ergoterapist</span>
+      <span class="grid min-w-0 gap-[0.15rem]">
+        <span
+          class="font-display break-words text-[clamp(1rem,3.5vw,calc(var(--text-sm)+0.05rem))] font-bold leading-[var(--leading-tight)] text-brand-primary lg:text-[1.15rem]"
+        >
+          Aslı Değirmenci
+        </span>
+        <span
+          class="text-[0.78rem] font-bold uppercase tracking-[var(--tracking-wide)] text-brand-secondary lg:text-[0.82rem]"
+        >
+          Ergoterapist
+        </span>
       </span>
     </a>
 
     <button
       type="button"
-      class="menu-toggle"
+      class="menu-toggle ml-auto inline-flex h-11 w-11 min-h-11 min-w-11 shrink-0 cursor-pointer flex-col justify-center gap-[0.3rem] rounded-[var(--radius-sm)] border border-[color:var(--color-border-strong)] bg-brand-elevated p-[0.65rem] transition-[border-color,background-color] duration-200 hover:border-brand-lavender lg:hidden"
       data-menu-toggle
       aria-expanded="false"
       aria-controls="site-nav"
@@ -47,22 +70,31 @@ function isActive(href: string) {
       <span></span>
     </button>
 
-    <nav id="site-nav" class="site-nav" data-site-nav aria-label="Ana menü">
-      <ul>
+    <nav
+      id="site-nav"
+      class="absolute inset-x-0 top-[calc(100%-1px)] z-30 hidden border-b border-[color:var(--color-border)] bg-brand-elevated px-6 pb-6 pt-5 shadow-[var(--shadow-md)] [&.is-open]:grid [&.is-open]:gap-5 lg:static lg:inset-auto lg:z-auto lg:ml-auto lg:block lg:min-w-0 lg:flex-1 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+      data-site-nav
+      aria-label="Ana menü"
+    >
+      <ul class="m-0 grid list-none gap-1 p-0 lg:flex lg:flex-nowrap lg:items-center lg:justify-end lg:gap-0.5 xl:gap-1">
         {navLinks.map(({ href, label }) => (
-          <li>
-            <a href={href} aria-current={isActive(href) ? "page" : undefined}>
+          <li class="min-w-0">
+            <a
+              class="block rounded-[var(--radius-sm)] px-2 py-3 text-[length:var(--text-base)] font-semibold text-brand-text no-underline transition-colors duration-200 hover:bg-[color-mix(in_srgb,var(--color-lavender)_12%,transparent)] hover:text-brand-primary aria-[current=page]:bg-[color-mix(in_srgb,var(--color-lavender)_16%,transparent)] aria-[current=page]:text-brand-primary lg:whitespace-nowrap lg:px-1.5 lg:py-1.5 lg:text-[0.95rem] xl:px-2.5 xl:text-[length:var(--text-sm)] lg:aria-[current=page]:rounded-none lg:aria-[current=page]:bg-transparent lg:aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-lavender-dark)]"
+              href={href}
+              aria-current={isActive(href) ? "page" : undefined}
+            >
               {label}
             </a>
           </li>
         ))}
       </ul>
-      <div class="nav-cta">
+      <div class="block border-t border-[color:var(--color-border)] pt-2 lg:hidden">
         <CtaButtons variant="compact" />
       </div>
     </nav>
 
-    <div class="header-cta desktop-cta">
+    <div class="relative z-20 ml-1 hidden shrink-0 lg:block xl:ml-2">
       <CtaButtons variant="compact" />
     </div>
   </div>
@@ -100,91 +132,7 @@ function isActive(href: string) {
 </script>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    background: color-mix(in srgb, var(--color-bg-elevated) 88%, transparent);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .header-inner {
-    min-height: var(--header-height);
-    padding-block: var(--space-3);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
-
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .logo picture {
-    flex-shrink: 0;
-    line-height: 0;
-  }
-
-  .logo img {
-    width: 2.85rem;
-    height: 2.85rem;
-    border-radius: var(--radius-full);
-    object-fit: cover;
-    object-position: center;
-    flex-shrink: 0;
-    box-shadow: var(--shadow-sm);
-    background: var(--color-bg-elevated);
-    border: 1px solid color-mix(in srgb, var(--color-lavender) 22%, transparent);
-  }
-
-  .logo-text {
-    display: grid;
-    gap: 0.15rem;
-    min-width: 0;
-  }
-
-  .logo-name {
-    font-family: var(--font-display);
-    font-size: calc(var(--text-sm) + 0.05rem);
-    font-weight: 700;
-    color: var(--color-lavender-dark);
-    line-height: var(--leading-tight);
-  }
-
-  .logo-role {
-    font-size: 0.78rem;
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    color: var(--color-navy);
-    font-weight: 700;
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.3rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0.65rem;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-elevated);
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-  }
-
-  .menu-toggle:hover {
-    border-color: var(--color-lavender);
-  }
-
+  /* Hamburger çizgileri + açık menü X animasyonu */
   .menu-toggle span {
     display: block;
     height: 1.5px;
@@ -204,117 +152,5 @@ function isActive(href: string) {
 
   .menu-toggle[aria-expanded="true"] span:nth-child(3) {
     transform: translateY(-5.5px) rotate(-45deg);
-  }
-
-  .site-nav {
-    display: none;
-    position: absolute;
-    inset: calc(100% - 1px) 0 auto;
-    background: var(--color-bg-elevated);
-    border-bottom: 1px solid var(--color-border);
-    padding: var(--space-5) var(--space-6) var(--space-6);
-    box-shadow: var(--shadow-md);
-  }
-
-  .site-nav.is-open {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  ul {
-    display: grid;
-    gap: var(--space-1);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  nav a {
-    display: block;
-    padding: var(--space-3) var(--space-2);
-    color: var(--color-text);
-    font-weight: 600;
-    font-size: var(--text-base);
-    text-decoration: none;
-    border-radius: var(--radius-sm);
-    transition: color 0.2s ease, background-color 0.2s ease;
-  }
-
-  nav a:hover {
-    color: var(--color-lavender-dark);
-    background: color-mix(in srgb, var(--color-lavender) 12%, transparent);
-  }
-
-  nav a[aria-current="page"] {
-    color: var(--color-lavender-dark);
-    background: color-mix(in srgb, var(--color-lavender) 16%, transparent);
-  }
-
-  .desktop-cta {
-    display: none;
-  }
-
-  .nav-cta {
-    display: block;
-    padding-top: var(--space-2);
-    border-top: 1px solid var(--color-border);
-  }
-
-  @media (min-width: 64rem) {
-    .menu-toggle,
-    .nav-cta {
-      display: none;
-    }
-
-    .logo-name {
-      font-size: 1.15rem;
-    }
-
-    .logo-role {
-      font-size: 0.82rem;
-    }
-
-    .logo img {
-      width: 3.15rem;
-      height: 3.15rem;
-    }
-
-    .site-nav {
-      display: block;
-      position: static;
-      inset: auto;
-      padding: 0;
-      border: 0;
-      box-shadow: none;
-      background: transparent;
-    }
-
-    ul {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    nav a {
-      padding: 0.5rem 0.85rem;
-      font-size: var(--text-sm);
-      white-space: nowrap;
-    }
-
-    nav a[aria-current="page"] {
-      background: transparent;
-      box-shadow: inset 0 -2px 0 var(--color-lavender-dark);
-      border-radius: 0;
-    }
-
-    .desktop-cta {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .header-inner {
-      gap: var(--space-6);
-    }
   }
 </style>

@@ -4,7 +4,7 @@ import CtaButtons from "../components/CtaButtons.astro";
 import MediaImg from "../components/MediaImg.astro";
 import PhotoSlider from "../components/PhotoSlider.astro";
 import FaqAccordion from "../components/FaqAccordion.astro";
-import { SITE, HERO_IMAGE, HOMEPAGE_SLIDER_PHOTOS, SERVICE_CATEGORIES, MAP_URL } from "../consts";
+import { SITE, HERO_IMAGE, HOMEPAGE_SLIDER_PHOTOS, GALLERY_VIDEOS, SERVICE_CATEGORIES, MAP_URL } from "../consts";
 
 const reasons = [
   {
@@ -78,43 +78,71 @@ const faqItems = [
       "Evet. Site üzerindeki <a href=\"/galeri\">galeri</a> ve <a href=\"/videolar\">videolar</a> bölümlerinde klinik ortamından görseller bulunur.",
   },
 ];
+
+const sectionTitle =
+  "m-0 mb-4 break-words font-display text-[clamp(1.5rem,4vw,var(--text-3xl))] leading-[var(--leading-tight)] tracking-[-0.01em] text-brand-secondary";
+const sectionLead =
+  "m-0 max-w-[40rem] text-[clamp(1.125rem,2.2vw,var(--text-lg))] text-brand-text-muted";
+const textLink = "font-semibold text-brand-primary no-underline hover:underline";
+const mediaFrame =
+  "m-0 w-full max-w-full overflow-hidden rounded-[var(--radius-xl)] shadow-[var(--shadow-md)]";
+const padSplit = "py-12 md:py-16";
 ---
+
 <BaseLayout>
-  <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero-shell container">
-      <div class="hero-copy">
+  <section
+    class="relative py-8 md:flex md:min-h-[calc(100svh-var(--header-height))] md:flex-col md:justify-center md:py-10"
+    aria-labelledby="hero-heading"
+  >
+    <div
+      class="container relative z-[1] grid w-full max-w-full min-w-0 gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-10 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12"
+    >
+      <div class="hero-copy min-w-0 max-w-[38rem]">
         <p class="eyebrow">{SITE.name}</p>
-        <h1 id="hero-heading">Her çocuğun gelişim yolculuğu kendine özeldir.</h1>
-        <p class="lead">
+        <h1
+          id="hero-heading"
+          class="m-0 mb-4 break-words font-display text-[clamp(1.75rem,5vw,3rem)] font-bold leading-[var(--leading-tight)] tracking-[-0.02em] text-brand-secondary"
+        >
+          Her çocuğun gelişim yolculuğu kendine özeldir.
+        </h1>
+        <p
+          class="mb-5 max-w-[34rem] text-[clamp(1.125rem,2.5vw,var(--text-lg))] text-brand-text-muted md:mb-6"
+        >
           Ankara Ostim Prestij Plaza’da; duyu bütünleme, oyun temelli çalışmalar ve okula hazırlık
           alanlarında çocuğunuza ve size eşlik eden profesyonel ergoterapi desteği.
         </p>
         <CtaButtons variant="hero" />
-        <p class="hero-meta">{SITE.address}</p>
+        <p class="mt-4 mb-0 text-[length:var(--text-sm)] text-brand-text-muted">{SITE.address}</p>
       </div>
 
-      <div class="hero-media">
-        <figure class="hero-frame">
+      <div class="hero-media relative min-w-0 max-w-full">
+        <figure
+          class="relative z-[1] m-0 aspect-[5/4] max-h-[min(48vh,22rem)] w-full max-w-full overflow-hidden rounded-[var(--radius-xl)] bg-brand-elevated shadow-[var(--shadow-md)] md:max-h-[min(62vh,34rem)] lg:max-h-[min(64vh,36rem)] lg:rounded-[1.75rem]"
+        >
           <MediaImg
+            class="hero-img"
             src={HERO_IMAGE.src}
             alt={HERO_IMAGE.alt}
             width={1600}
             height={1200}
             loading="eager"
             fetchpriority="high"
-            sizes="(max-width: 64rem) 100vw, min(72rem, 92vw)"
+            sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
           />
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- FAZ 2 sections -->
-  <section class="approach" aria-labelledby="approach-heading">
-    <div class="approach-shell container">
-      <div class="approach-copy">
+  <section class={`${padSplit} lg:py-20`} aria-labelledby="approach-heading">
+    <div
+      class="container grid items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-12"
+    >
+      <div class="max-w-[36rem] [&_p]:mb-4 [&_p]:text-brand-text-muted [&_p:last-child]:mb-0">
         <p class="eyebrow">Klinik yaklaşımımız</p>
-        <h2 id="approach-heading" class="section-title">Çocuğun temposuna saygı duyan, aileyle yürüyen bir süreç</h2>
+        <h2 id="approach-heading" class={sectionTitle}>
+          Çocuğun temposuna saygı duyan, aileyle yürüyen bir süreç
+        </h2>
         <p>
           Ergoterapi çalışmalarımız; çocuğun günlük yaşam, oyun ve okul becerilerini desteklemeye odaklanır.
           Seanslarda çocuğun ilgisi ve ihtiyaçları esas alınır. Aile süreç hakkında bilgilendirilir;
@@ -125,46 +153,66 @@ const faqItems = [
           bir klinik eşlik sunmak.
         </p>
       </div>
-      <figure class="approach-media">
+      <figure class={mediaFrame}>
         <MediaImg
+          class="approach-img"
           src="/media/room-4.jpg"
           alt="Top havuzu, duyusal salıncak ve tırmanma ekipmanlarıyla klinik salon"
           width={1400}
           height={1050}
-          sizes="(max-width: 64rem) 100vw, 42rem"
+          sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
         />
       </figure>
     </div>
   </section>
 
-  <section class="services" aria-labelledby="services-heading">
+  <section
+    class="bg-[color-mix(in_srgb,var(--color-bg-elevated)_70%,var(--color-bg))] py-8 pb-12 md:pb-16"
+    aria-labelledby="services-heading"
+  >
     <div class="container">
-      <div class="services-intro">
+      <div class="mb-8 max-w-[40rem]">
         <p class="eyebrow">Hizmetlerimiz</p>
-        <h2 id="services-heading" class="section-title">İhtiyaca göre planlanan çocuk ergoterapisi alanları</h2>
-        <p class="section-lead">
+        <h2 id="services-heading" class={sectionTitle}>
+          İhtiyaca göre planlanan çocuk ergoterapisi alanları
+        </h2>
+        <p class={sectionLead}>
           Aşağıdaki kategoriler mevcut hizmet listemizin tamamını kapsar. Detaylı liste için
           <a href="/hizmetler">hizmetler sayfasına</a> bakabilirsiniz.
         </p>
       </div>
 
-      <div class="service-categories">
+      <div class="grid gap-10">
         {SERVICE_CATEGORIES.map((category, index) => (
-          <article class:list={["service-cat", index % 2 === 1 && "service-cat-alt"]}>
-            <figure class="service-cat-media">
+          <article
+            class:list={[
+              "service-cat grid min-w-0 items-center gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-8 lg:gap-12",
+              index % 2 === 1 && "service-cat-alt",
+            ]}
+          >
+            <figure class="m-0 w-full max-w-full overflow-hidden rounded-[var(--radius-lg)]">
               <MediaImg
+                class="service-cat-img"
                 src={category.image}
                 alt={category.imageAlt}
                 width={1000}
                 height={750}
-                sizes="(max-width: 64rem) 100vw, 36rem"
+                sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
               />
             </figure>
-            <div class="service-cat-copy">
-              <h3>{category.title}</h3>
-              <p>{category.description}</p>
-              <ul>
-                {category.items.map((item) => <li>{item}</li>)}
+            <div>
+              <h3
+                class="m-0 mb-3 font-display text-[clamp(1.35rem,3vw,var(--text-2xl))] text-brand-secondary"
+              >
+                {category.title}
+              </h3>
+              <p class="m-0 mb-4 text-brand-text-muted">{category.description}</p>
+              <ul class="m-0 grid list-none gap-2 p-0">
+                {category.items.map((item) => (
+                  <li class="border-b border-[color:var(--color-border)] py-2 font-semibold text-brand-secondary">
+                    {item}
+                  </li>
+                ))}
               </ul>
             </div>
           </article>
@@ -173,22 +221,31 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="reasons" aria-labelledby="reasons-heading">
-    <div class="container reasons-shell">
-      <div class="reasons-intro">
+  <section class={padSplit} aria-labelledby="reasons-heading">
+    <div class="container grid gap-8 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:items-start md:gap-12">
+      <div>
         <p class="eyebrow">Neden biz?</p>
-        <h2 id="reasons-heading" class="section-title">Doğrulanabilir klinik bilgiler</h2>
-        <p class="section-lead">
+        <h2 id="reasons-heading" class={sectionTitle}>Doğrulanabilir klinik bilgiler</h2>
+        <p class={sectionLead}>
           Abartılı vaatler yerine, işletmenin kamuya açık ve teyit edilmiş bilgilerine dayanıyoruz.
         </p>
       </div>
-      <ol class="reasons-list">
+      <ol class="m-0 grid list-none gap-6 p-0">
         {reasons.map((reason, index) => (
-          <li>
-            <span class="reason-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <li class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-[color:var(--color-border)] pb-6">
+            <span
+              class="font-display text-[length:var(--text-2xl)] leading-none text-brand-lavender"
+              aria-hidden="true"
+            >
+              {String(index + 1).padStart(2, "0")}
+            </span>
             <div>
-              <h3>{reason.title}</h3>
-              <p>{reason.text}</p>
+              <h3
+                class="m-0 mb-2 font-display text-[clamp(1.2rem,2.5vw,var(--text-xl))] text-brand-secondary"
+              >
+                {reason.title}
+              </h3>
+              <p class="m-0 text-brand-text-muted">{reason.text}</p>
             </div>
           </li>
         ))}
@@ -196,38 +253,56 @@ const faqItems = [
     </div>
   </section>
 
-  <section class="process" aria-labelledby="process-heading">
+  <section
+    class="bg-[linear-gradient(180deg,color-mix(in_srgb,var(--color-lavender)_6%,transparent),transparent_40%),var(--color-bg)] py-12 md:py-16"
+    aria-labelledby="process-heading"
+  >
     <div class="container">
-      <div class="process-intro">
+      <div class="mb-8 max-w-[36rem]">
         <p class="eyebrow">Terapi sürecimiz</p>
-        <h2 id="process-heading" class="section-title">Şeffaf ve anlaşılır bir klinik akış</h2>
+        <h2 id="process-heading" class={sectionTitle}>Şeffaf ve anlaşılır bir klinik akış</h2>
       </div>
-      <ol class="process-track">
+      <ol
+        class="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-[repeat(auto-fit,minmax(140px,1fr))] md:gap-4 lg:grid-cols-5"
+      >
         {processSteps.map((item) => (
-          <li>
-            <span class="process-step">{item.step}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
+          <li
+            class="min-w-0 border-t-2 border-[color-mix(in_srgb,var(--color-lavender)_45%,transparent)] pt-5"
+          >
+            <span
+              class="mb-2 block text-[length:var(--text-sm)] font-bold tracking-[var(--tracking-wide)] text-brand-primary"
+            >
+              {item.step}
+            </span>
+            <h3
+              class="m-0 mb-2 font-display text-[clamp(1.2rem,2.5vw,var(--text-xl))] text-brand-secondary"
+            >
+              {item.title}
+            </h3>
+            <p class="m-0 text-[length:var(--text-base)] text-brand-text-muted">{item.text}</p>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <section class="expert" aria-labelledby="expert-heading">
-    <div class="expert-shell container">
-      <figure class="expert-media">
+  <section class={padSplit} aria-labelledby="expert-heading">
+    <div
+      class="container grid items-center gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12"
+    >
+      <figure class={mediaFrame}>
         <MediaImg
+          class="expert-img"
           src="/media/room-5.jpg"
           alt="İnce motor ve masa çalışmaları için düzenlenmiş klinik köşesi"
           width={1200}
           height={900}
-          sizes="(max-width: 64rem) 100vw, 36rem"
+          sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
         />
       </figure>
-      <div class="expert-copy">
+      <div class="max-w-[36rem] [&_p]:mb-4 [&_p]:text-brand-text-muted">
         <p class="eyebrow">Uzman</p>
-        <h2 id="expert-heading" class="section-title">{SITE.name}</h2>
+        <h2 id="expert-heading" class={sectionTitle}>{SITE.name}</h2>
         <p>
           Ergoterapist Aslı Değirmenci, Ankara Yenimahalle Ostim’de çocuklara yönelik ergoterapi hizmeti sunar.
           Çalışmalar; çocuğun günlük yaşam, oyun ve okul becerilerini desteklemeye odaklanır.
@@ -236,43 +311,47 @@ const faqItems = [
           Seanslarda çocuğun ilgisi ve ihtiyaçları esas alınır; aile süreçle ilgili bilgilendirilir ve
           evde uygulanabilecek önerilerle desteklenir.
         </p>
-        <a class="text-link" href="/hakkinda">Hakkında sayfasına git</a>
+        <a class={textLink} href="/hakkinda">Hakkında sayfasına git</a>
       </div>
     </div>
   </section>
 
-  <section class="gallery-block container" aria-labelledby="gallery-heading">
-    <div class="gallery-head">
+  <section class="container py-12" aria-labelledby="gallery-heading">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="eyebrow">Klinik galerisi</p>
-        <h2 id="gallery-heading" class="section-title">Kliniğimizden kareler</h2>
+        <h2 id="gallery-heading" class={sectionTitle}>Kliniğimizden kareler</h2>
       </div>
-      <div class="gallery-links">
-        <a class="text-link" href="/galeri">Tüm galeri</a>
-        <a class="text-link" href="/videolar">Videolar</a>
+      <div class="flex flex-wrap gap-5">
+        <a class={textLink} href="/galeri">Tüm galeri</a>
+        <a class={textLink} href="/videolar">Videolar</a>
       </div>
     </div>
-    <PhotoSlider photos={HOMEPAGE_SLIDER_PHOTOS} />
+    <PhotoSlider photos={HOMEPAGE_SLIDER_PHOTOS} videos={GALLERY_VIDEOS} />
   </section>
 
-  <section class="faq-block container" aria-labelledby="faq-heading">
-    <div class="faq-intro">
+  <section class="container py-8 pb-12" aria-labelledby="faq-heading">
+    <div class="mb-8 max-w-[36rem]">
       <p class="eyebrow">SSS</p>
-      <h2 id="faq-heading" class="section-title">Sık sorulan sorular</h2>
+      <h2 id="faq-heading" class={sectionTitle}>Sık sorulan sorular</h2>
     </div>
     <FaqAccordion items={faqItems} />
   </section>
 
-  <section class="contact-cta" aria-labelledby="contact-cta-heading">
-    <div class="contact-cta-shell container">
-      <div class="contact-cta-copy">
+  <section class="py-12 pb-16" aria-labelledby="contact-cta-heading">
+    <div
+      class="container w-full max-w-full rounded-[var(--radius-xl)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-lavender)_16%,white),color-mix(in_srgb,var(--color-green)_14%,white))] px-5 py-8 shadow-[var(--shadow-sm)] md:px-10 md:py-12"
+    >
+      <div class="max-w-[40rem] [&_p]:mb-6 [&_p]:text-brand-text-muted">
         <p class="eyebrow">İletişim</p>
-        <h2 id="contact-cta-heading" class="section-title">Çocuğunuz için bilgi almak ister misiniz?</h2>
-        <p>
-          Telefon veya WhatsApp üzerinden bize ulaşın. Adres: {SITE.address}.
-        </p>
+        <h2 id="contact-cta-heading" class={sectionTitle}>
+          Çocuğunuz için bilgi almak ister misiniz?
+        </h2>
+        <p>Telefon veya WhatsApp üzerinden bize ulaşın. Adres: {SITE.address}.</p>
         <CtaButtons variant="hero" />
-        <p class="contact-meta">
+        <p
+          class="mt-5 mb-0 flex flex-wrap gap-3 text-[length:var(--text-sm)] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold"
+        >
           <a href={MAP_URL} target="_blank" rel="noopener noreferrer">Yol tarifi al</a>
           <span aria-hidden="true">·</span>
           <a href="/iletisim">İletişim sayfası</a>
@@ -283,86 +362,55 @@ const faqItems = [
 </BaseLayout>
 
 <style>
-  /* ========== FAZ 1 HERO — DO NOT ALTER LAYOUT RULES ========== */
-  .hero {
-    position: relative;
-    padding: var(--space-8) 0 var(--space-8);
-  }
-
-  .hero-shell {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: var(--space-8);
-    align-items: center;
-    /* width comes only from .container — do not override to 100% */
-    max-width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-
   .hero-copy,
   .hero-media {
-    min-width: 0;
-    max-width: 100%;
-  
-  }
-
-  .hero-copy {
-    max-width: 38rem;
     animation: rise 0.7s ease-out both;
   }
 
-  .hero h1 {
-    font-family: var(--font-display);
-    font-size: var(--text-4xl);
-    font-weight: 700;
-    line-height: var(--leading-tight);
-    color: var(--color-navy);
-    margin: 0 0 var(--space-4);
-    letter-spacing: -0.02em;
-  }
-
-  .hero .lead {
-    margin: 0 0 var(--space-6);
-    font-size: var(--text-lg);
-    color: var(--color-text-muted);
-    max-width: 34rem;
-  }
-
-  .hero-meta {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
   .hero-media {
-    position: relative;
-    animation: rise 0.9s ease-out 0.12s both;
+    animation-duration: 0.9s;
+    animation-delay: 0.12s;
   }
 
-
-
-  .hero-frame {
-    margin: 0;
-    position: relative;
-    z-index: 1;
+  :global(.hero-img img),
+  :global(img.hero-img) {
     width: 100%;
     max-width: 100%;
-    aspect-ratio: 4 / 3;
-    max-height: min(52vh, 28rem);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-    background: var(--color-bg-elevated);
-  }
-
-  .hero-frame img {
-    width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 48% 42%;
+    object-position: 46% 36%;
     filter: saturate(0.84) contrast(0.98) brightness(1.02);
+    display: block;
+  }
+
+  :global(.approach-img img),
+  :global(img.approach-img),
+  :global(.expert-img img),
+  :global(img.expert-img),
+  :global(.service-cat-img img),
+  :global(img.service-cat-img) {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.88) contrast(0.98);
+  }
+
+  :global(.approach-img img),
+  :global(img.approach-img) {
+    aspect-ratio: 5 / 4;
+    object-position: 45% 40%;
+  }
+
+  :global(.expert-img img),
+  :global(img.expert-img) {
+    aspect-ratio: 4 / 3;
+  }
+
+  :global(.service-cat-img img),
+  :global(img.service-cat-img) {
+    aspect-ratio: 16 / 10;
   }
 
   @keyframes rise {
@@ -377,388 +425,9 @@ const faqItems = [
   }
 
   @media (min-width: 48rem) {
-    .hero {
-      padding: var(--space-10) 0 var(--space-10);
-      min-height: calc(100svh - var(--header-height));
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .hero-shell {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: var(--space-10);
-      align-items: center;
-    }
-
-    .hero-frame {
-      aspect-ratio: 5 / 4;
-      max-height: min(62vh, 34rem);
-    }
-
-    .hero-frame img {
+    :global(.hero-img img),
+    :global(img.hero-img) {
       object-position: 50% 40%;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .hero-shell {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: var(--space-12);
-    }
-
-    .hero-frame {
-      border-radius: 1.75rem;
-      max-height: min(64vh, 36rem);
-    }
-
-    .hero-frame img {
-      object-position: 52% 38%;
-    }
-  }
-
-  @media (max-width: 47.98rem) {
-    .hero-frame {
-      aspect-ratio: 5 / 4;
-      max-height: min(48vh, 22rem);
-    }
-
-    .hero-frame img {
-      object-position: 46% 36%;
-    }
-
-    .hero .lead {
-      margin-bottom: var(--space-5);
-    }
-  }
-
-  /* ========== FAZ 2 SECTIONS ========== */
-  .section-title {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-tight);
-    margin: 0 0 var(--space-4);
-    letter-spacing: -0.01em;
-  }
-
-  .section-lead {
-    margin: 0;
-    max-width: 40rem;
-    color: var(--color-text-muted);
-    font-size: var(--text-lg);
-  }
-
-  .text-link {
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--color-lavender-dark);
-  }
-
-  .text-link:hover {
-    text-decoration: underline;
-  }
-
-  /* Approach — editorial split */
-  .approach {
-    padding: var(--space-16) 0;
-  }
-
-  .approach-shell {
-    display: grid;
-    gap: var(--space-8);
-    align-items: center;
-  }
-
-  .approach-copy {
-    max-width: 36rem;
-  }
-
-  .approach-copy p {
-    color: var(--color-text-muted);
-    margin: 0 0 var(--space-4);
-  }
-
-  .approach-media {
-    margin: 0;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-  }
-
-  .approach-media img {
-    width: 100%;
-    aspect-ratio: 5 / 4;
-    object-fit: cover;
-    object-position: 45% 40%;
-    filter: saturate(0.88) contrast(0.98);
-  }
-
-  /* Services — alternating bands, not tiny cards */
-  .services {
-    padding: var(--space-8) 0 var(--space-16);
-    background: color-mix(in srgb, var(--color-bg-elevated) 70%, var(--color-bg));
-  }
-
-  .services-intro {
-    max-width: 40rem;
-    margin-bottom: var(--space-10);
-  }
-
-  .service-categories {
-    display: grid;
-    gap: var(--space-12);
-  }
-
-  .service-cat {
-    display: grid;
-    gap: var(--space-6);
-    align-items: center;
-    min-width: 0;
-  }
-
-  .service-cat-media {
-    margin: 0;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-  }
-
-  .service-cat-media img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    filter: saturate(0.88);
-  }
-
-  .service-cat-copy h3 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-2xl);
-    margin: 0 0 var(--space-3);
-  }
-
-  .service-cat-copy p {
-    margin: 0 0 var(--space-4);
-    color: var(--color-text-muted);
-  }
-
-  .service-cat-copy ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .service-cat-copy li {
-    padding: var(--space-2) 0;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-navy);
-    font-weight: 600;
-  }
-
-  /* Reasons — numbered editorial list */
-  .reasons {
-    padding: var(--space-16) 0;
-  }
-
-  .reasons-shell {
-    display: grid;
-    gap: var(--space-10);
-  }
-
-  .reasons-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .reasons-list li {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-4);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--color-border);
-    min-width: 0;
-  }
-
-  .reason-num {
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    color: var(--color-lavender);
-    line-height: 1;
-  }
-
-  .reasons-list h3 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-xl);
-    color: var(--color-navy);
-    font-family: var(--font-display);
-  }
-
-  .reasons-list p {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-
-  /* Process — horizontal on desktop, stacked on mobile */
-  .process {
-    padding: var(--space-12) 0 var(--space-16);
-    background:
-      linear-gradient(180deg, color-mix(in srgb, var(--color-lavender) 6%, transparent), transparent 40%),
-      var(--color-bg);
-  }
-
-  .process-intro {
-    max-width: 36rem;
-    margin-bottom: var(--space-10);
-  }
-
-  .process-track {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .process-track li {
-    min-width: 0;
-    padding: var(--space-5) 0 0;
-    border-top: 2px solid color-mix(in srgb, var(--color-lavender) 45%, transparent);
-  }
-
-  .process-step {
-    display: block;
-    font-size: var(--text-sm);
-    font-weight: 700;
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-lavender-dark);
-    margin-bottom: var(--space-2);
-  }
-
-  .process-track h3 {
-    margin: 0 0 var(--space-2);
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-xl);
-  }
-
-  .process-track p {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-base);
-  }
-
-  /* Expert */
-  .expert {
-    padding: var(--space-16) 0;
-  }
-
-  .expert-shell {
-    display: grid;
-    gap: var(--space-8);
-    align-items: center;
-  }
-
-  .expert-media {
-    margin: 0;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-  }
-
-  .expert-media img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    filter: saturate(0.88);
-  }
-
-  .expert-copy {
-    max-width: 36rem;
-  }
-
-  .expert-copy p {
-    margin: 0 0 var(--space-4);
-    color: var(--color-text-muted);
-  }
-
-  /* Gallery */
-  .gallery-block {
-    padding: var(--space-12) 0 var(--space-16);
-  }
-
-  .gallery-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
-    gap: var(--space-4);
-    margin-bottom: var(--space-8);
-  }
-
-  .gallery-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5);
-  }
-
-  /* FAQ */
-  .faq-block {
-    padding: var(--space-8) 0 var(--space-16);
-  }
-
-  .faq-intro {
-    max-width: 36rem;
-    margin-bottom: var(--space-8);
-  }
-
-  /* Contact CTA band */
-  .contact-cta {
-    padding: var(--space-12) 0 var(--space-20);
-  }
-
-  .contact-cta-shell {
-    border-radius: var(--radius-xl);
-    padding: var(--space-10) var(--space-6);
-    background:
-      linear-gradient(135deg, color-mix(in srgb, var(--color-lavender) 16%, white), color-mix(in srgb, var(--color-green) 14%, white));
-    box-shadow: var(--shadow-sm);
-  }
-
-  .contact-cta-copy {
-    max-width: 40rem;
-  }
-
-  .contact-cta-copy p {
-    margin: 0 0 var(--space-6);
-    color: var(--color-text-muted);
-  }
-
-  .contact-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-    margin-top: var(--space-5) !important;
-    font-size: var(--text-sm);
-  }
-
-  .contact-meta a {
-    font-weight: 600;
-  }
-
-  @media (min-width: 48rem) {
-    .approach-shell {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: var(--space-12);
-    }
-
-    .service-cat {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: var(--space-8);
     }
 
     .service-cat-alt {
@@ -768,70 +437,26 @@ const faqItems = [
     .service-cat-alt > * {
       direction: ltr;
     }
-
-    .reasons-shell {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      align-items: start;
-      gap: var(--space-12);
-    }
-
-    .process-track {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: var(--space-4);
-    }
-
-    .process-track li {
-      padding-top: var(--space-5);
-    }
-
-    .expert-shell {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: var(--space-12);
-    }
-
-    .contact-cta-shell {
-      padding: var(--space-12) var(--space-10);
-    }
   }
 
   @media (min-width: 64rem) {
-    .approach {
-      padding: var(--space-20) 0;
+    :global(.hero-img img),
+    :global(img.hero-img) {
+      object-position: 52% 38%;
     }
 
-    .approach-media img {
+    :global(.approach-img img),
+    :global(img.approach-img) {
       aspect-ratio: 4 / 5;
       min-height: 28rem;
       max-height: 36rem;
-      object-fit: cover;
-    }
-
-    .service-cat {
-      gap: var(--space-12);
     }
   }
 
-  @media (max-width: 47.98rem) {
-    .approach,
-    .reasons,
-    .expert {
-      padding: var(--space-12) 0;
-    }
-
-    .services,
-    .process,
-    .gallery-block,
-    .faq-block {
-      padding-left: 0;
-      padding-right: 0;
-    }
-
-    .contact-cta-shell {
-      padding: var(--space-8) var(--space-5);
-    }
-
-    .section-title {
-      font-size: var(--text-2xl);
+  @media (prefers-reduced-motion: reduce) {
+    .hero-copy,
+    .hero-media {
+      animation: none;
     }
   }
 </style>

@@ -2,13 +2,18 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { SITE } from "../consts";
 ---
+
 <BaseLayout
   title="Gizlilik Politikası | Ergoterapist Aslı Değirmenci"
   description="Gizlilik politikası sayfası. Onaylı metin yayınlandığında burada yer alacaktır."
 >
-  <article class="legal container">
+  <article class="container max-w-[42rem] pt-10 pb-16 md:pt-16 [&_a]:font-semibold [&_p]:mb-4 [&_p]:text-brand-text-muted">
     <p class="eyebrow">Yasal bilgilendirme</p>
-    <h1>Gizlilik Politikası</h1>
+    <h1
+      class="m-0 mb-5 break-words font-display text-[clamp(1.75rem,5vw,2.95rem)] leading-[var(--leading-tight)] text-brand-secondary"
+    >
+      Gizlilik Politikası
+    </h1>
     <p>
       Bu sayfa, site ziyaretçilerine yönelik gizlilik politikası metni için ayrılmıştır.
     </p>
@@ -22,32 +27,3 @@ import { SITE } from "../consts";
     </p>
   </article>
 </BaseLayout>
-
-<style>
-  .legal {
-    padding: var(--space-12) 0 var(--space-20);
-    max-width: min(100% - var(--space-6), 42rem);
-  }
-
-  h1 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-tight);
-    margin: 0 0 var(--space-5);
-  }
-
-  p {
-    color: var(--color-text-muted);
-    margin: 0 0 var(--space-4);
-  }
-
-  @media (min-width: 48rem) {
-    .legal {
-      padding-top: var(--space-16);
-      width: min(100% - var(--space-8), var(--container));
-      max-width: 42rem;
-      margin-inline: auto;
-    }
-  }
-</style>

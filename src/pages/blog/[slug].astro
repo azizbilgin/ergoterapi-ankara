@@ -57,6 +57,7 @@ const articleLd = {
   mainEntityOfPage: canonicalUrl,
 };
 ---
+
 <BaseLayout
   title={`${post.data.title} | Ergoterapist Aslı Değirmenci`}
   description={post.data.description}
@@ -65,49 +66,76 @@ const articleLd = {
   ogType="article"
   jsonLd={articleLd}
 >
-  <article class="article">
-    <header class="article-hero container">
-      <a class="back" href="/blog/">← Tüm yazılar</a>
-      <p class="meta">
+  <article>
+    <header class="container max-w-[44rem] pt-10 pb-6 md:pt-16">
+      <a
+        class="mb-5 inline-flex min-h-11 items-center font-semibold text-brand-primary no-underline"
+        href="/blog/"
+      >
+        ← Tüm yazılar
+      </a>
+      <p class="mb-3 flex flex-wrap gap-2 text-[length:var(--text-sm)] text-brand-text-muted">
         <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
         <span aria-hidden="true">·</span>
         <span>Rehber</span>
       </p>
-      <h1>{post.data.title}</h1>
-      <p class="dek">{post.data.description}</p>
+      <h1
+        class="m-0 mb-4 break-words font-display text-[clamp(1.75rem,5vw,2.95rem)] leading-[var(--leading-tight)] text-brand-secondary"
+      >
+        {post.data.title}
+      </h1>
+      <p class="m-0 text-[clamp(1.125rem,2.2vw,var(--text-lg))] text-brand-text-muted">
+        {post.data.description}
+      </p>
     </header>
 
-    <figure class="cover container">
+    <figure class="cover container mx-auto mb-8 w-full max-w-full">
       <MediaImg
+        class="article-cover-img"
         src={cover.src}
         alt={cover.alt}
         width={1600}
         height={1000}
         loading="eager"
         fetchpriority="high"
-        sizes="(max-width: 48rem) 100vw, min(72rem, 92vw)"
+        sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
       />
     </figure>
 
-    <div class="prose container">
+    <div
+      class="prose container mx-auto max-w-[42rem] pb-8 text-[length:max(1rem,var(--text-base))] leading-[1.75] break-words text-brand-text"
+    >
       <Content />
     </div>
 
-    <div class="article-cta container">
+    <div class="container mx-auto mb-16 max-w-[42rem]">
       <CtaButtons />
     </div>
   </article>
 
   {related.length > 0 && (
-    <aside class="related container" aria-labelledby="related-heading">
-      <h2 id="related-heading">İlgili yazılar</h2>
-      <ul>
+    <aside
+      class="container border-t border-[color:var(--color-border)] pt-10 pb-16"
+      aria-labelledby="related-heading"
+    >
+      <h2
+        id="related-heading"
+        class="m-0 mb-6 font-display text-[clamp(1.35rem,3vw,var(--text-2xl))] text-brand-secondary"
+      >
+        İlgili yazılar
+      </h2>
+      <ul class="m-0 grid list-none gap-6 p-0 md:grid-cols-2 md:gap-8">
         {related.map((item) => {
           const itemSlug = item.id.replace(/\.mdx?$/, "");
           return (
             <li>
-              <a href={`/blog/${itemSlug}/`}>{item.data.title}</a>
-              <p>{item.data.description}</p>
+              <a
+                class="font-display text-[clamp(1.2rem,2.5vw,var(--text-xl))] text-brand-secondary no-underline hover:text-brand-primary"
+                href={`/blog/${itemSlug}/`}
+              >
+                {item.data.title}
+              </a>
+              <p class="mt-2 mb-0 text-brand-text-muted">{item.data.description}</p>
             </li>
           );
         })}
@@ -117,69 +145,24 @@ const articleLd = {
 </BaseLayout>
 
 <style>
-  .article-hero {
-    padding: var(--space-12) 0 var(--space-6);
-    max-width: min(100% - var(--space-6), 44rem);
-  }
-
-  .back {
-    display: inline-block;
-    margin-bottom: var(--space-5);
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--color-lavender-dark);
-  }
-
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-3);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  h1 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-3xl);
-    line-height: var(--leading-tight);
-    margin: 0 0 var(--space-4);
-  }
-
-  .dek {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-lg);
-  }
-
-  .cover {
-    margin: 0 auto var(--space-10);
-  }
-
-  .cover img {
+  :global(.article-cover-img img),
+  :global(img.article-cover-img) {
     width: 100%;
-    aspect-ratio: 21 / 9;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     border-radius: var(--radius-xl);
     box-shadow: var(--shadow-md);
     filter: saturate(0.88);
-  }
-
-  .prose {
-    max-width: min(100% - var(--space-6), 42rem);
-    margin-inline: auto;
-    padding-bottom: var(--space-8);
-    color: var(--color-text);
-    font-size: var(--text-base);
-    line-height: 1.75;
+    display: block;
   }
 
   .prose :global(h2) {
     font-family: var(--font-display);
     color: var(--color-navy);
     margin: var(--space-10) 0 var(--space-3);
-    font-size: var(--text-2xl);
+    font-size: clamp(1.35rem, 3vw, var(--text-2xl));
   }
 
   .prose :global(p) {
@@ -200,69 +183,10 @@ const articleLd = {
     font-weight: 600;
   }
 
-  .article-cta {
-    max-width: min(100% - var(--space-6), 42rem);
-    margin: 0 auto var(--space-16);
-  }
-
-  .related {
-    padding: 0 0 var(--space-20);
-    border-top: 1px solid var(--color-border);
-    padding-top: var(--space-10);
-  }
-
-  .related h2 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-2xl);
-    margin: 0 0 var(--space-6);
-  }
-
-  .related ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .related a {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    color: var(--color-navy);
-    text-decoration: none;
-  }
-
-  .related a:hover {
-    color: var(--color-lavender-dark);
-  }
-
-  .related p {
-    margin: var(--space-2) 0 0;
-    color: var(--color-text-muted);
-  }
-
   @media (min-width: 48rem) {
-    .article-hero {
-      padding-top: var(--space-16);
-      width: min(100% - var(--space-8), var(--container));
-      max-width: 44rem;
-      margin-inline: auto;
-    }
-
-    .cover {
-      width: min(100% - var(--space-8), var(--container));
-    }
-
-    .related ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-8);
-    }
-  }
-
-  @media (max-width: 47.98rem) {
-    .cover img {
-      aspect-ratio: 16 / 10;
+    :global(.article-cover-img img),
+    :global(img.article-cover-img) {
+      aspect-ratio: 21 / 9;
     }
   }
 </style>

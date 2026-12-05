@@ -19,20 +19,26 @@ const covers: Record<string, { src: string; alt: string }> = {
     alt: "Tırmanma çerçevesi ve yumuşak oyun alanı",
   },
 };
+
+const pageH1 =
+  "m-0 mb-4 break-words font-display text-[clamp(1.75rem,5vw,2.95rem)] leading-[var(--leading-tight)] text-brand-secondary";
 ---
+
 <BaseLayout
   title="Blog | Ergoterapist Aslı Değirmenci"
   description="Çocuk ergoterapisi, duyu bütünleme ve aile desteği üzerine bilgilendirici yazılar."
   image="/media/room-2.jpg"
   imageAlt="Duyusal salıncak ve top havuzu bulunan terapi salonu"
 >
-  <header class="page-hero container">
+  <header class="container max-w-[44rem] pt-10 pb-8 md:pt-16">
     <p class="eyebrow">Blog</p>
-    <h1>Bilgilendirici yazılar</h1>
-    <p class="intro">Çocuk ergoterapisi ve gelişim üzerine sade, iddiasız içerikler.</p>
+    <h1 class={pageH1}>Bilgilendirici yazılar</h1>
+    <p class="m-0 text-[clamp(1.125rem,2.2vw,var(--text-lg))] text-brand-text-muted">
+      Çocuk ergoterapisi ve gelişim üzerine sade, iddiasız içerikler.
+    </p>
   </header>
 
-  <section class="posts container" aria-label="Blog yazıları">
+  <section class="container grid gap-8 pb-16" aria-label="Blog yazıları">
     {posts.map((post) => {
       const slug = post.id.replace(/\.mdx?$/, "");
       const cover = covers[slug] ?? {
@@ -40,27 +46,43 @@ const covers: Record<string, { src: string; alt: string }> = {
         alt: "Ergoterapi klinik alanından bir görünüm",
       };
       return (
-        <article class="post-card">
-          <a class="cover" href={`/blog/${slug}/`}>
+        <article class="post-card grid w-full min-w-0 gap-5 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-8">
+          <a
+            class="cover group block w-full max-w-full overflow-hidden rounded-[var(--radius-xl)] shadow-[var(--shadow-md)]"
+            href={`/blog/${slug}/`}
+          >
             <MediaImg
+              class="cover-img"
               src={cover.src}
               alt={cover.alt}
               width={1200}
               height={800}
-              sizes="(max-width: 48rem) 100vw, 40rem"
+              sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
             />
           </a>
-          <div class="body">
-            <p class="meta">
+          <div>
+            <p class="mb-2 flex flex-wrap gap-2 text-[length:var(--text-sm)] text-brand-text-muted">
               <time datetime={post.data.pubDate.toISOString()}>{dateFmt.format(post.data.pubDate)}</time>
               <span aria-hidden="true">·</span>
               <span>Rehber</span>
             </p>
-            <h2>
-              <a href={`/blog/${slug}/`}>{post.data.title}</a>
+            <h2
+              class="m-0 mb-3 font-display text-[clamp(1.35rem,3vw,var(--text-2xl))] leading-[var(--leading-snug)]"
+            >
+              <a
+                class="text-brand-secondary no-underline hover:text-brand-primary"
+                href={`/blog/${slug}/`}
+              >
+                {post.data.title}
+              </a>
             </h2>
-            <p>{post.data.description}</p>
-            <a class="read" href={`/blog/${slug}/`}>Yazıyı oku</a>
+            <p class="m-0 mb-4 text-brand-text-muted">{post.data.description}</p>
+            <a
+              class="inline-flex min-h-11 items-center font-bold no-underline hover:underline"
+              href={`/blog/${slug}/`}
+            >
+              Yazıyı oku
+            </a>
           </div>
         </article>
       );
@@ -69,109 +91,23 @@ const covers: Record<string, { src: string; alt: string }> = {
 </BaseLayout>
 
 <style>
-  .page-hero {
-    padding: var(--space-12) 0 var(--space-8);
-    max-width: min(100% - var(--space-6), 44rem);
-  }
-
-  h1 {
-    font-family: var(--font-display);
-    color: var(--color-navy);
-    font-size: var(--text-3xl);
-    margin: 0 0 var(--space-4);
-    line-height: var(--leading-tight);
-  }
-
-  .intro {
-    margin: 0;
-    color: var(--color-text-muted);
-    font-size: var(--text-lg);
-  }
-
-  .posts {
-    display: grid;
-    gap: var(--space-10);
-    padding: 0 0 var(--space-20);
-  }
-
-  .post-card {
-    display: grid;
-    gap: var(--space-5);
-    min-width: 0;
-  }
-
-  .cover {
-    display: block;
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    box-shadow: var(--shadow-md);
-  }
-
-  .cover img {
+  :global(.cover-img img),
+  :global(img.cover-img) {
     width: 100%;
+    max-width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     filter: saturate(0.88);
     transition: transform 0.35s ease;
+    display: block;
   }
 
-  .cover:hover img {
+  .cover:hover :global(img) {
     transform: scale(1.02);
   }
 
-  .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-sm);
-    color: var(--color-text-muted);
-  }
-
-  h2 {
-    margin: 0 0 var(--space-3);
-    font-family: var(--font-display);
-    font-size: var(--text-2xl);
-    line-height: var(--leading-snug);
-  }
-
-  h2 a {
-    color: var(--color-navy);
-    text-decoration: none;
-  }
-
-  h2 a:hover {
-    color: var(--color-lavender-dark);
-  }
-
-  .body p {
-    margin: 0 0 var(--space-4);
-    color: var(--color-text-muted);
-  }
-
-  .read {
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .read:hover {
-    text-decoration: underline;
-  }
-
   @media (min-width: 48rem) {
-    .page-hero {
-      padding-top: var(--space-16);
-      width: min(100% - var(--space-8), var(--container));
-      max-width: 44rem;
-      margin-inline: auto;
-    }
-
-    .post-card {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: var(--space-8);
-      align-items: center;
-    }
-
     .post-card:nth-child(even) {
       direction: rtl;
     }

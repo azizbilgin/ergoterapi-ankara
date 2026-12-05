@@ -1,59 +1,34 @@
 ---
 import { SITE } from "../consts";
+
+const linkBase =
+  "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] px-4 py-[0.65rem] text-[length:var(--text-sm)] font-bold no-underline";
 ---
 
-<nav class="mobile-cta" aria-label="Hızlı iletişim">
-  <a class="phone" href={`tel:${SITE.phoneTel}`} aria-label={`Telefonla ara: ${SITE.phoneDisplay}`}>Ara</a>
-  <a class="wa" href={SITE.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile yazın">WhatsApp</a>
+<nav
+  class="mobile-cta fixed inset-x-0 bottom-0 z-[35] grid w-full grid-cols-2 gap-2 border-t border-[color:var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-elevated)_94%,transparent)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(47,53,66,0.08)] backdrop-blur-[12px] md:hidden"
+  aria-label="Hızlı iletişim"
+>
+  <a
+    class={`${linkBase} bg-brand-primary !text-white`}
+    href={`tel:${SITE.phoneTel}`}
+    aria-label={`Telefonla ara: ${SITE.phoneDisplay}`}
+  >
+    Ara
+  </a>
+  <a
+    class={`${linkBase} border border-[color-mix(in_srgb,var(--color-green)_55%,transparent)] bg-[color-mix(in_srgb,var(--color-green)_78%,white)] text-brand-secondary`}
+    href={SITE.whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="WhatsApp ile yazın"
+  >
+    WhatsApp
+  </a>
 </nav>
 
 <style>
-  .mobile-cta {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 35;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    padding-bottom: max(var(--space-2), env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--color-bg-elevated) 94%, transparent);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--color-border);
-    box-shadow: 0 -8px 24px rgba(47, 53, 66, 0.08);
-  }
-
-  .mobile-cta a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.85rem;
-    padding: 0.65rem 1rem;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: var(--text-sm);
-    border-radius: var(--radius-sm);
-  }
-
-  .phone {
-    background: var(--color-lavender-dark);
-    color: #fff;
-  }
-
-  .wa {
-    background: color-mix(in srgb, var(--color-green) 78%, white);
-    color: var(--color-navy);
-    border: 1px solid color-mix(in srgb, var(--color-green) 55%, transparent);
-  }
-
-  @media (min-width: 48rem) {
-    .mobile-cta {
-      display: none;
-    }
-  }
-
+  /* & class adında HTML escape olur; menü açıkken bar gizleme burada kalır */
   :global(body.nav-open) .mobile-cta {
     display: none;
   }

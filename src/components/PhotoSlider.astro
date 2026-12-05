@@ -3,47 +3,122 @@ import { GALLERY_PHOTOS } from "../consts";
 import MediaImg from "./MediaImg.astro";
 
 type GalleryPhoto = { readonly src: string; readonly alt: string };
+type GalleryVideo = {
+  readonly src: string;
+  readonly title: string;
+  readonly poster: string;
+  readonly description?: string;
+};
+
+type SliderItem =
+  | { readonly kind: "photo"; readonly src: string; readonly alt: string }
+  | {
+      readonly kind: "video";
+      readonly src: string;
+      readonly title: string;
+      readonly poster: string;
+    };
 
 interface Props {
   photos?: readonly GalleryPhoto[];
+  videos?: readonly GalleryVideo[];
 }
 
-const { photos = GALLERY_PHOTOS } = Astro.props;
+const { photos = GALLERY_PHOTOS, videos = [] } = Astro.props;
+
+const items: SliderItem[] = [
+  ...photos.map((photo) => ({ kind: "photo" as const, src: photo.src, alt: photo.alt })),
+  ...videos.map((video) => ({
+    kind: "video" as const,
+    src: video.src,
+    title: video.title,
+    poster: video.poster,
+  })),
+];
+
+const btnReset = "cursor-pointer border-0 font-inherit";
+const hasVideo = items.some((item) => item.kind === "video");
 ---
 
-<div class="slider" data-photo-slider>
-  <div class="viewport" aria-roledescription="carousel" aria-label="Klinik fotoğrafları">
-    <ul class="track">
-      {photos.map((photo, index) => (
-        <li class="slide" data-slide={index} aria-hidden={index === 0 ? "false" : "true"}>
-          <MediaImg
-            src={photo.src}
-            alt={photo.alt}
-            width={1200}
-            height={900}
-            loading={index === 0 ? "eager" : "lazy"}
-            fetchpriority={index === 0 ? "high" : undefined}
-            sizes="(max-width: 48rem) 100vw, min(72rem, 90vw)"
-          />
+<div class="w-full max-w-full" data-photo-slider>
+  <div
+    class="relative w-full overflow-hidden rounded-[var(--radius-lg)] border border-[color:var(--color-border)] bg-[#efe6d8]"
+    aria-roledescription="carousel"
+    aria-label={hasVideo ? "Klinik fotoğraf ve videolar" : "Klinik fotoğrafları"}
+  >
+    <ul class="relative m-0 list-none p-0">
+      {items.map((item, index) => (
+        <li
+          class="slide m-0 hidden [.is-active]:block"
+          data-slide={index}
+          data-kind={item.kind}
+          aria-hidden={index === 0 ? "false" : "true"}
+        >
+          {item.kind === "photo" ? (
+            <MediaImg
+              class="slider-img"
+              src={item.src}
+              alt={item.alt}
+              width={1200}
+              height={900}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
+              sizes="(max-width: 48rem) 100vw, (max-width: 64rem) 50vw, 600px"
+            />
+          ) : (
+            <video
+              class="slider-video"
+              data-slider-video
+              muted
+              playsinline
+              preload="metadata"
+              poster={item.poster.replace(/\.(jpe?g|png)$/i, ".webp")}
+              aria-label={item.title}
+            >
+              <source src={item.src} type="video/mp4" />
+            </video>
+          )}
         </li>
       ))}
     </ul>
   </div>
 
-  <div class="controls">
-    <button type="button" class="nav prev" data-prev aria-label="Önceki fotoğraf">‹</button>
-    <div class="dots" role="tablist" aria-label="Slayt seçimi">
-      {photos.map((_, index) => (
+  <div class="mt-4 flex items-center justify-center gap-3">
+    <button
+      type="button"
+      class={`${btnReset} flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full bg-brand-secondary text-[1.25rem] leading-none text-white`}
+      data-prev
+      aria-label="Önceki slayt"
+    >
+      ‹
+    </button>
+    <div class="flex flex-wrap justify-center gap-[0.4rem]" role="tablist" aria-label="Slayt seçimi">
+      {items.map((item, index) => (
         <button
           type="button"
-          class:list={["dot", { active: index === 0 }]}
+          class:list={[
+            btnReset,
+            "dot relative h-11 w-11 min-h-11 min-w-11 rounded-full bg-transparent",
+            { active: index === 0 },
+          ]}
           data-dot={index}
-          aria-label={`Fotoğraf ${index + 1}`}
+          aria-label={
+            item.kind === "photo"
+              ? `Fotoğraf ${index + 1}`
+              : `Video: ${item.title}`
+          }
           aria-current={index === 0 ? "true" : undefined}
         />
       ))}
     </div>
-    <button type="button" class="nav next" data-next aria-label="Sonraki fotoğraf">›</button>
+    <button
+      type="button"
+      class={`${btnReset} flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-full bg-brand-secondary text-[1.25rem] leading-none text-white`}
+      data-next
+      aria-label="Sonraki slayt"
+    >
+      ›
+    </button>
   </div>
 </div>
 
@@ -62,8 +137,44 @@ const { photos = GALLERY_PHOTOS } = Astro.props;
       let index = 0;
       let timer: number | undefined;
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const PHOTO_MS = 4500;
+
+      const pauseAllVideos = () => {
+        slides.forEach((slide) => {
+          const video = slide.querySelector<HTMLVideoElement>("[data-slider-video]");
+          if (!video) return;
+          video.pause();
+          try {
+            video.currentTime = 0;
+          } catch {
+            /* ignore seek errors before metadata */
+          }
+        });
+      };
+
+      const playActiveVideo = () => {
+        const slide = slides[index];
+        if (!slide || slide.dataset.kind !== "video" || reduceMotion) return;
+        const video = slide.querySelector<HTMLVideoElement>("[data-slider-video]");
+        if (!video) return;
+        const playPromise = video.play();
+        if (playPromise) playPromise.catch(() => {});
+      };
+
+      const stop = () => {
+        if (timer) window.clearInterval(timer);
+        timer = undefined;
+      };
+
+      const startPhotoTimer = () => {
+        stop();
+        if (reduceMotion || slides.length < 2) return;
+        if (slides[index]?.dataset.kind === "video") return;
+        timer = window.setInterval(() => show(index + 1), PHOTO_MS);
+      };
 
       const show = (nextIndex: number) => {
+        pauseAllVideos();
         index = (nextIndex + slides.length) % slides.length;
         slides.forEach((slide, i) => {
           const active = i === index;
@@ -76,38 +187,28 @@ const { photos = GALLERY_PHOTOS } = Astro.props;
           if (active) dot.setAttribute("aria-current", "true");
           else dot.removeAttribute("aria-current");
         });
+        playActiveVideo();
+        startPhotoTimer();
       };
 
-      const start = () => {
-        if (reduceMotion || slides.length < 2) return;
-        stop();
-        timer = window.setInterval(() => show(index + 1), 4500);
-      };
-
-      const stop = () => {
-        if (timer) window.clearInterval(timer);
-        timer = undefined;
-      };
-
-      prev?.addEventListener("click", () => {
-        show(index - 1);
-        start();
-      });
-      next?.addEventListener("click", () => {
-        show(index + 1);
-        start();
-      });
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-          show(Number(dot.dataset.dot));
-          start();
+      slides.forEach((slide) => {
+        const video = slide.querySelector<HTMLVideoElement>("[data-slider-video]");
+        if (!video) return;
+        video.addEventListener("ended", () => {
+          if (slides[index] === slide) show(index + 1);
         });
       });
 
+      prev?.addEventListener("click", () => show(index - 1));
+      next?.addEventListener("click", () => show(index + 1));
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => show(Number(dot.dataset.dot)));
+      });
+
       root.addEventListener("mouseenter", stop);
-      root.addEventListener("mouseleave", start);
+      root.addEventListener("mouseleave", startPhotoTimer);
       root.addEventListener("focusin", stop);
-      root.addEventListener("focusout", start);
+      root.addEventListener("focusout", startPhotoTimer);
 
       let touchX = 0;
       root.addEventListener(
@@ -123,13 +224,12 @@ const { photos = GALLERY_PHOTOS } = Astro.props;
         (e) => {
           const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX;
           if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
-          start();
+          else startPhotoTimer();
         },
         { passive: true },
       );
 
       show(0);
-      start();
     });
   }
 
@@ -138,81 +238,37 @@ const { photos = GALLERY_PHOTOS } = Astro.props;
 </script>
 
 <style>
-  .slider {
-    width: 100%;
-  }
-
-  .viewport {
-    position: relative;
-    overflow: hidden;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(74, 88, 112, 0.12);
-    background: #efe6d8;
-  }
-
-  .track {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    position: relative;
-  }
-
-  .slide {
-    display: none;
-    margin: 0;
-  }
-
   .slide.is-active {
-    display: block;
     animation: fade 0.45s ease;
   }
 
-  .slide img {
+  :global(.slider-img img),
+  :global(img.slider-img),
+  .slider-video {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    display: block;
   }
 
-  .controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 0.85rem;
+  .slider-video {
+    background: #1d2330;
   }
 
-  .nav,
-  .dot {
-    border: 0;
-    cursor: pointer;
-    font: inherit;
-  }
-
-  .nav {
-    width: 2.4rem;
-    height: 2.4rem;
-    border-radius: 999px;
-    background: var(--color-navy);
-    color: #fff;
-    font-size: 1.4rem;
-    line-height: 1;
-  }
-
-  .dots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    justify-content: center;
-  }
-
-  .dot {
+  .dot::after {
+    content: "";
+    position: absolute;
+    inset: 50%;
     width: 0.65rem;
     height: 0.65rem;
-    border-radius: 999px;
+    border-radius: var(--radius-full);
     background: color-mix(in srgb, var(--color-navy) 25%, white);
+    transform: translate(-50%, -50%);
   }
 
-  .dot.active {
+  .dot.active::after {
     background: var(--color-lavender-dark);
   }
 
@@ -231,9 +287,11 @@ const { photos = GALLERY_PHOTOS } = Astro.props;
     }
   }
 
-  @media (max-width: 40rem) {
-    .slide img {
-      aspect-ratio: 4 / 3;
+  @media (min-width: 48rem) {
+    :global(.slider-img img),
+    :global(img.slider-img),
+    .slider-video {
+      aspect-ratio: 16 / 10;
     }
   }
 </style>

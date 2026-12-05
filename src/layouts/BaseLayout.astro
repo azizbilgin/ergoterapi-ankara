@@ -87,26 +87,12 @@ const schemaGraph = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col bg-brand-bg text-brand-text font-sans antialiased">
     <Header />
-    <main class="site-main">
+    <main class="min-w-0 w-full flex-1">
       <slot />
     </main>
     <Footer />
     <MobileCtaBar />
   </body>
 </html>
-
-<style>
-  body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .site-main {
-    flex: 1;
-    width: 100%;
-    min-width: 0;
-  }
-</style>

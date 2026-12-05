@@ -2,71 +2,44 @@
 import { SITE } from "../consts";
 
 const year = new Date().getFullYear();
+
+const linkClass =
+  "w-fit max-w-full text-white no-underline hover:underline";
+const legalLinkClass =
+  `${linkClass} inline-flex min-h-11 items-center text-[length:var(--text-sm)] text-[color-mix(in_srgb,white_88%,transparent)]`;
 ---
 
-<footer class="site-footer">
-  <div class="footer-inner container">
-    <address>
+<footer class="mt-auto bg-brand-secondary text-white">
+  <div
+    class="container grid gap-4 py-8 md:grid-cols-[1.4fr_1fr] md:items-start md:gap-6 md:py-10 lg:grid-cols-[2fr_1.2fr_1.2fr] lg:gap-8"
+  >
+    <address class="grid min-w-0 gap-2 not-italic">
       <strong>{SITE.name}</strong>
-      <span>{SITE.address}</span>
-      <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
-      <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+      <span class="max-w-full text-[color-mix(in_srgb,white_82%,transparent)]">
+        {SITE.address}
+      </span>
+      <a class={linkClass} href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+      <a
+        class={linkClass}
+        href={SITE.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram
+      </a>
     </address>
-    <nav class="legal" aria-label="Yasal bilgilendirme">
-      <a href="/kvkk/">KVKK Aydınlatma</a>
-      <a href="/gizlilik/">Gizlilik</a>
-      <a href="/iletisim/">İletişim</a>
+    <nav
+      class="flex flex-col gap-2 md:flex-row md:flex-wrap md:gap-x-5 md:gap-y-3"
+      aria-label="Yasal bilgilendirme"
+    >
+      <a class={legalLinkClass} href="/kvkk/">KVKK Aydınlatma</a>
+      <a class={legalLinkClass} href="/gizlilik/">Gizlilik</a>
+      <a class={legalLinkClass} href="/iletisim/">İletişim</a>
     </nav>
-    <small>© {year} {SITE.name}. Tüm hakları saklıdır.</small>
+    <small
+      class="text-[color-mix(in_srgb,white_70%,transparent)] md:col-span-full lg:col-auto lg:self-end"
+    >
+      © {year} {SITE.name}. Tüm hakları saklıdır.
+    </small>
   </div>
 </footer>
-
-<style>
-  .site-footer {
-    margin-top: auto;
-    background: var(--color-navy);
-    color: #fff;
-  }
-
-  .footer-inner {
-    padding-block: var(--space-10);
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  address {
-    display: grid;
-    gap: var(--space-2);
-    font-style: normal;
-  }
-
-  address span {
-    max-width: 32rem;
-    color: color-mix(in srgb, white 82%, transparent);
-  }
-
-  a {
-    width: fit-content;
-    color: #fff;
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-
-  .legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3) var(--space-5);
-  }
-
-  .legal a {
-    font-size: var(--text-sm);
-    color: color-mix(in srgb, white 88%, transparent);
-  }
-
-  small {
-    color: color-mix(in srgb, white 70%, transparent);
-  }
-</style>
