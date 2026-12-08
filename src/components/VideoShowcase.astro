@@ -1,0 +1,198 @@
+---
+import { GALLERY_VIDEOS } from "../consts";
+
+interface Props {
+  videos?: typeof GALLERY_VIDEOS;
+}
+
+const { videos = GALLERY_VIDEOS } = Astro.props;
+
+const sectionTitle =
+  "m-0 mb-3 break-words font-display text-[clamp(1.5rem,4vw,var(--text-3xl))] leading-[var(--leading-tight)] tracking-[-0.01em] text-brand-secondary";
+---
+
+<section
+  id="videolar"
+  class="scroll-mt-[calc(var(--header-height)+1rem)] py-12 md:py-16"
+  aria-labelledby="video-showcase-heading"
+  data-video-showcase
+>
+  <div class="container">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-[40rem]">
+        <p class="eyebrow">Klinik videoları</p>
+        <h2 id="video-showcase-heading" class={sectionTitle}>Kısa klinik turları</h2>
+        <p class="m-0 text-brand-text-muted">
+          Kartlara dokunarak videoyu sesli açabilirsiniz. Önizlemeler sessiz oynar; tarayıcılar sesli
+          otomatik oynatmayı engeller.
+        </p>
+      </div>
+      <a
+        class="inline-flex min-h-11 items-center font-semibold text-brand-primary no-underline hover:underline"
+        href="/videolar/"
+      >
+        Tüm videolar
+      </a>
+    </div>
+
+    <ul
+      class="m-0 flex list-none gap-4 overflow-x-auto p-0 pb-2 snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] md:grid md:grid-cols-2 md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden"
+    >
+      {videos.map((video, index) => (
+        <li class="min-w-[85%] max-w-[22rem] shrink-0 snap-start md:min-w-0 md:max-w-none">
+          <button
+            type="button"
+            class="video-card group relative block w-full overflow-hidden rounded-[var(--radius-xl)] border-0 bg-[#1d2330] p-0 text-left shadow-[var(--shadow-md)]"
+            data-video-open
+            data-src={video.src}
+            data-title={video.title}
+            data-poster={video.poster.replace(/\.(jpe?g|png)$/i, ".webp")}
+            aria-label={`${video.title} — sesli oynat`}
+          >
+            <video
+              class="aspect-video h-auto w-full object-cover"
+              data-preview-video
+              muted
+              playsinline
+              loop
+              preload={index === 0 ? "metadata" : "none"}
+              poster={video.poster.replace(/\.(jpe?g|png)$/i, ".webp")}
+              tabindex="-1"
+            >
+              <source src={video.src} type="video/mp4" />
+            </video>
+            <span
+              class="pointer-events-none absolute inset-0 flex items-center justify-center bg-[color-mix(in_srgb,#1d2330_28%,transparent)]"
+            >
+              <span
+                class="grid h-14 w-14 place-items-center rounded-full bg-[color-mix(in_srgb,white_92%,transparent)] text-2xl text-brand-secondary shadow-[var(--shadow-sm)]"
+                aria-hidden="true"
+              >
+                ▶
+              </span>
+            </span>
+            <span class="absolute inset-x-0 bottom-0 bg-[linear-gradient(transparent,rgba(29,35,48,0.88))] p-4 text-white">
+              <span class="block font-display text-[clamp(1.15rem,2.5vw,1.45rem)]">{video.title}</span>
+              <span class="mt-1 block text-[length:var(--text-sm)] text-[color-mix(in_srgb,white_82%,transparent)]">
+                {video.description}
+              </span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <dialog
+    class="video-lightbox m-auto w-[min(100%-1rem,56rem)] max-h-[92dvh] border-0 bg-transparent p-0"
+    data-video-lightbox
+    aria-label="Video oynatıcı"
+  >
+    <div class="relative rounded-[var(--radius-lg)] bg-[#111] p-3 pt-12 shadow-[var(--shadow-md)] md:p-5 md:pt-14">
+      <button
+        type="button"
+        class="absolute top-2 right-2 inline-flex h-11 w-11 items-center justify-center rounded-full border-0 bg-[color-mix(in_srgb,white_92%,transparent)] text-2xl leading-none text-brand-secondary"
+        data-video-close
+        aria-label="Kapat"
+      >
+        ×
+      </button>
+      <video
+        class="mx-auto max-h-[70dvh] w-full rounded-[var(--radius-md)]"
+        data-lightbox-video
+        controls
+        playsinline
+        preload="metadata"
+      ></video>
+      <p class="m-0 mt-3 text-center text-[length:var(--text-sm)] text-white" data-lightbox-title></p>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  function initVideoShowcase() {
+    document.querySelectorAll<HTMLElement>("[data-video-showcase]").forEach((root) => {
+      if (root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const dialog = root.querySelector<HTMLDialogElement>("[data-video-lightbox]");
+      const player = root.querySelector<HTMLVideoElement>("[data-lightbox-video]");
+      const titleEl = root.querySelector<HTMLElement>("[data-lightbox-title]");
+      const closeBtn = root.querySelector<HTMLButtonElement>("[data-video-close]");
+      const previews = Array.from(root.querySelectorAll<HTMLVideoElement>("[data-preview-video]"));
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!dialog || !player || !titleEl) return;
+
+      const pausePreviews = () => {
+        previews.forEach((v) => {
+          v.pause();
+        });
+      };
+
+      if (!reduceMotion && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target as HTMLVideoElement;
+              if (entry.isIntersecting) {
+                if (video.dataset.srcLoaded !== "true") {
+                  const source = video.querySelector("source");
+                  if (source?.src) video.load();
+                  video.dataset.srcLoaded = "true";
+                }
+                video.play().catch(() => {});
+              } else {
+                video.pause();
+              }
+            });
+          },
+          { threshold: 0.45 },
+        );
+        previews.forEach((v) => io.observe(v));
+      }
+
+      const open = (btn: HTMLButtonElement) => {
+        const src = btn.dataset.src;
+        if (!src) return;
+        pausePreviews();
+        player.src = src;
+        player.poster = btn.dataset.poster || "";
+        titleEl.textContent = btn.dataset.title || "";
+        dialog.showModal();
+        // User gesture: allow sound
+        player.muted = false;
+        player.play().catch(() => {});
+      };
+
+      const close = () => {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+        if (dialog.open) dialog.close();
+      };
+
+      root.querySelectorAll<HTMLButtonElement>("[data-video-open]").forEach((btn) => {
+        btn.addEventListener("click", () => open(btn));
+      });
+      closeBtn?.addEventListener("click", close);
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) close();
+      });
+      dialog.addEventListener("close", () => {
+        player.pause();
+        player.removeAttribute("src");
+        player.load();
+      });
+    });
+  }
+
+  initVideoShowcase();
+  document.addEventListener("astro:page-load", initVideoShowcase);
+</script>
+
+<style>
+  .video-lightbox::backdrop {
+    background: rgba(47, 53, 66, 0.82);
+  }
+</style>

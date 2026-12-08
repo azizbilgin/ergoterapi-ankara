@@ -87,7 +87,7 @@
   --container-max: 1200px;
   --container-pad: 1rem;
   --header-height: 4.25rem;
-  --mobile-cta-height: 4.35rem;
+  --mobile-cta-height: 4.75rem;
 }
 
 *,
@@ -171,6 +171,11 @@ a {
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-lavender-dark);
+}
+
+/* Sticky header altında anchor hedefleri için boşluk */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 @media (prefers-reduced-motion: reduce) {

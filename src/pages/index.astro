@@ -4,6 +4,9 @@ import CtaButtons from "../components/CtaButtons.astro";
 import MediaImg from "../components/MediaImg.astro";
 import PhotoSlider from "../components/PhotoSlider.astro";
 import FaqAccordion from "../components/FaqAccordion.astro";
+import LocationAdvantage from "../components/LocationAdvantage.astro";
+import VideoShowcase from "../components/VideoShowcase.astro";
+import AppointmentForm from "../components/AppointmentForm.astro";
 import { SITE, HERO_IMAGE, HOMEPAGE_SLIDER_PHOTOS, GALLERY_VIDEOS, SERVICE_CATEGORIES, MAP_URL } from "../consts";
 
 const reasons = [
@@ -112,7 +115,23 @@ const padSplit = "py-12 md:py-16";
           alanlarında çocuğunuza ve size eşlik eden profesyonel ergoterapi desteği.
         </p>
         <CtaButtons variant="hero" />
-        <p class="mt-4 mb-0 text-[length:var(--text-sm)] text-brand-text-muted">{SITE.address}</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            class="inline-flex min-h-11 items-center font-semibold text-brand-primary no-underline hover:underline"
+            href="#randevu"
+          >
+            Randevu talebi
+          </a>
+          <a
+            class="inline-flex min-h-11 items-center font-semibold text-brand-primary no-underline hover:underline"
+            href={SITE.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram’da bizi takip edin
+          </a>
+        </div>
+        <p class="mt-3 mb-0 text-[length:var(--text-sm)] text-brand-text-muted">{SITE.address}</p>
       </div>
 
       <div class="hero-media relative min-w-0 max-w-full">
@@ -134,7 +153,9 @@ const padSplit = "py-12 md:py-16";
     </div>
   </section>
 
-  <section class={`${padSplit} lg:py-20`} aria-labelledby="approach-heading">
+  <LocationAdvantage />
+
+  <section id="yaklasim" class={`${padSplit} lg:py-20`} aria-labelledby="approach-heading">
     <div
       class="container grid items-center gap-8 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-12"
     >
@@ -167,6 +188,7 @@ const padSplit = "py-12 md:py-16";
   </section>
 
   <section
+    id="hizmetler"
     class="bg-[color-mix(in_srgb,var(--color-bg-elevated)_70%,var(--color-bg))] py-8 pb-12 md:pb-16"
     aria-labelledby="services-heading"
   >
@@ -316,7 +338,7 @@ const padSplit = "py-12 md:py-16";
     </div>
   </section>
 
-  <section class="container py-12" aria-labelledby="gallery-heading">
+  <section id="galeri" class="container py-12" aria-labelledby="gallery-heading">
     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
         <p class="eyebrow">Klinik galerisi</p>
@@ -330,7 +352,9 @@ const padSplit = "py-12 md:py-16";
     <PhotoSlider photos={HOMEPAGE_SLIDER_PHOTOS} videos={GALLERY_VIDEOS} />
   </section>
 
-  <section class="container py-8 pb-12" aria-labelledby="faq-heading">
+  <VideoShowcase videos={GALLERY_VIDEOS} />
+
+  <section id="sss" class="container py-8 pb-12" aria-labelledby="faq-heading">
     <div class="mb-8 max-w-[36rem]">
       <p class="eyebrow">SSS</p>
       <h2 id="faq-heading" class={sectionTitle}>Sık sorulan sorular</h2>
@@ -338,7 +362,9 @@ const padSplit = "py-12 md:py-16";
     <FaqAccordion items={faqItems} />
   </section>
 
-  <section class="py-12 pb-16" aria-labelledby="contact-cta-heading">
+  <AppointmentForm />
+
+  <section id="iletisim-cta" class="py-12 pb-16" aria-labelledby="contact-cta-heading">
     <div
       class="container w-full max-w-full rounded-[var(--radius-xl)] bg-[linear-gradient(135deg,color-mix(in_srgb,var(--color-lavender)_16%,white),color-mix(in_srgb,var(--color-green)_14%,white))] px-5 py-8 shadow-[var(--shadow-sm)] md:px-10 md:py-12"
     >
@@ -349,6 +375,22 @@ const padSplit = "py-12 md:py-16";
         </h2>
         <p>Telefon veya WhatsApp üzerinden bize ulaşın. Adres: {SITE.address}.</p>
         <CtaButtons variant="hero" />
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a
+            class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--color-border-strong)] bg-brand-elevated px-4 font-semibold text-brand-secondary no-underline hover:underline"
+            href={SITE.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram’da bizi takip edin
+          </a>
+          <a
+            class="inline-flex min-h-11 items-center font-semibold text-brand-primary no-underline hover:underline"
+            href="#randevu"
+          >
+            Randevu talebi formu
+          </a>
+        </div>
         <p
           class="mt-5 mb-0 flex flex-wrap gap-3 text-[length:var(--text-sm)] [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:font-semibold"
         >

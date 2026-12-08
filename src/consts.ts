@@ -13,6 +13,20 @@ export const SITE = {
 export const MAP_URL =
   "https://www.google.com/maps/place/Ergoterapist+Aslı+değirmenci/@39.9688684,32.7442009,17z";
 
+/** Walking directions toward Ostim Metro (no unverified meter claim on site copy) */
+export const METRO_WALK_DIRECTIONS_URL =
+  "https://www.google.com/maps/dir/?api=1&origin=39.9688684,32.7442009&destination=Ostim+Metro+%C4%B0stasyonu,+Yenimahalle%2FAnkara&travelmode=walking";
+
+export const APPOINTMENT_SERVICES = [
+  "Duyu bütünleme",
+  "Çocuk ergoterapisi / oyun temelli",
+  "Okula hazırlık",
+  "DEHB / dikkat desteği",
+  "Günlük yaşam / beslenme",
+  "Aile danışmanlığı",
+  "Diğer / emin değilim",
+] as const;
+
 export const SERVICES = [
   "Çocuk ergoterapisi",
   "Duyu bütünleme",

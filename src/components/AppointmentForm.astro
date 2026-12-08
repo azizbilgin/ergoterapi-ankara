@@ -1,0 +1,187 @@
+---
+import { SITE, APPOINTMENT_SERVICES } from "../consts";
+
+const sectionTitle =
+  "m-0 mb-3 break-words font-display text-[clamp(1.5rem,4vw,var(--text-3xl))] leading-[var(--leading-tight)] tracking-[-0.01em] text-brand-secondary";
+
+const fieldClass =
+  "w-full rounded-[var(--radius-sm)] border border-[color:var(--color-border-strong)] bg-brand-elevated px-3 py-3 text-[length:var(--text-sm)] text-brand-text";
+const labelClass = "mb-1 block text-[length:var(--text-sm)] font-bold text-brand-secondary";
+---
+
+<section
+  id="randevu"
+  class="scroll-mt-[calc(var(--header-height)+1rem)] py-12 md:py-16"
+  aria-labelledby="appointment-heading"
+  data-appointment-form
+>
+  <div class="container max-w-[42rem]">
+    <p class="eyebrow">Randevu talebi</p>
+    <h2 id="appointment-heading" class={sectionTitle}>Ön randevu talebi gönderin</h2>
+    <p class="m-0 mb-6 text-brand-text-muted">
+      Form, WhatsApp üzerinden önceden doldurulmuş bir mesaj açar. Bu bir talep bildirimiidir; kesin
+      randevu klinik onayı sonrası netleşir. Klinik numarası: {SITE.phoneDisplay}.
+    </p>
+
+    <form class="grid gap-4" novalidate data-appt-form>
+      <div>
+        <label class={labelClass} for="appt-name">Veli adı soyadı *</label>
+        <input class={fieldClass} id="appt-name" name="name" type="text" autocomplete="name" required maxlength="80" />
+        <p class="m-0 mt-1 hidden text-[length:var(--text-sm)] text-brand-coral" data-error-for="name"></p>
+      </div>
+
+      <div>
+        <label class={labelClass} for="appt-phone">Telefon numarası *</label>
+        <input
+          class={fieldClass}
+          id="appt-phone"
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+          maxlength="20"
+          placeholder="05xx xxx xx xx"
+        />
+        <p class="m-0 mt-1 hidden text-[length:var(--text-sm)] text-brand-coral" data-error-for="phone"></p>
+      </div>
+
+      <div>
+        <label class={labelClass} for="appt-service">İlgilenilen hizmet *</label>
+        <select class={fieldClass} id="appt-service" name="service" required>
+          <option value="">Seçiniz</option>
+          {APPOINTMENT_SERVICES.map((item) => <option value={item}>{item}</option>)}
+        </select>
+        <p class="m-0 mt-1 hidden text-[length:var(--text-sm)] text-brand-coral" data-error-for="service"></p>
+      </div>
+
+      <div>
+        <label class={labelClass} for="appt-date">Tercih edilen tarih *</label>
+        <input class={fieldClass} id="appt-date" name="date" type="date" required />
+        <p class="m-0 mt-1 hidden text-[length:var(--text-sm)] text-brand-coral" data-error-for="date"></p>
+      </div>
+
+      <div>
+        <label class={labelClass} for="appt-note">Açıklama (isteğe bağlı)</label>
+        <textarea class={`${fieldClass} min-h-[6rem]`} id="appt-note" name="note" maxlength="500" rows="4"></textarea>
+      </div>
+
+      <div class="rounded-[var(--radius-sm)] border border-[color:var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg)_70%,white)] p-4">
+        <label class="flex items-start gap-3 text-[length:var(--text-sm)] text-brand-text">
+          <input class="mt-1 h-5 w-5 shrink-0" type="checkbox" name="kvkk" value="1" required />
+          <span>
+            <a href="/kvkk/" class="font-semibold">KVKK Aydınlatma</a> metnini okudum; randevu talebimin
+            WhatsApp üzerinden iletilmesine ve iletişim bilgilerimin bu amaçla kullanılmasına açık rıza
+            veriyorum. *
+          </span>
+        </label>
+        <p class="m-0 mt-2 hidden text-[length:var(--text-sm)] text-brand-coral" data-error-for="kvkk"></p>
+      </div>
+
+      <button
+        type="submit"
+        class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] bg-brand-primary px-6 py-3 text-[length:var(--text-base)] font-semibold !text-white no-underline hover:bg-[color-mix(in_srgb,var(--color-lavender-dark)_88%,black)]"
+      >
+        WhatsApp ile talep gönder
+      </button>
+
+      <p class="m-0 hidden rounded-[var(--radius-sm)] bg-[color-mix(in_srgb,var(--color-green)_22%,white)] px-4 py-3 text-[length:var(--text-sm)] text-brand-secondary" data-appt-feedback role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  function initAppointmentForms() {
+    document.querySelectorAll<HTMLElement>("[data-appointment-form]").forEach((root) => {
+      if (root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const form = root.querySelector<HTMLFormElement>("[data-appt-form]");
+      const feedback = root.querySelector<HTMLElement>("[data-appt-feedback]");
+      if (!form || !feedback) return;
+
+      const waNumber = "905388534960";
+
+      const showError = (name: string, message: string) => {
+        const el = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+        if (!el) return;
+        el.textContent = message;
+        el.classList.toggle("hidden", !message);
+      };
+
+      const clearErrors = () => {
+        form.querySelectorAll<HTMLElement>("[data-error-for]").forEach((el) => {
+          el.textContent = "";
+          el.classList.add("hidden");
+        });
+      };
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearErrors();
+        feedback.classList.add("hidden");
+        feedback.textContent = "";
+
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim();
+        const phone = String(data.get("phone") || "").trim();
+        const service = String(data.get("service") || "").trim();
+        const date = String(data.get("date") || "").trim();
+        const note = String(data.get("note") || "").trim();
+        const kvkk = data.get("kvkk") === "1";
+
+        let ok = true;
+        if (name.length < 3) {
+          showError("name", "Lütfen veli adını ve soyadını yazın.");
+          ok = false;
+        }
+        const digits = phone.replace(/\D/g, "");
+        if (digits.length < 10) {
+          showError("phone", "Geçerli bir telefon numarası girin.");
+          ok = false;
+        }
+        if (!service) {
+          showError("service", "İlgilenilen hizmeti seçin.");
+          ok = false;
+        }
+        if (!date) {
+          showError("date", "Tercih edilen tarihi seçin.");
+          ok = false;
+        } else {
+          const picked = new Date(`${date}T00:00:00`);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          if (Number.isNaN(picked.getTime()) || picked < today) {
+            showError("date", "Bugün veya sonrası bir tarih seçin.");
+            ok = false;
+          }
+        }
+        if (!kvkk) {
+          showError("kvkk", "Devam etmek için KVKK açık rızasını onaylayın.");
+          ok = false;
+        }
+        if (!ok) return;
+
+        const lines = [
+          "Merhaba, web sitesinden ön randevu talebi:",
+          `Veli: ${name}`,
+          `Telefon: ${phone}`,
+          `Hizmet: ${service}`,
+          `Tercih edilen tarih: ${date}`,
+        ];
+        if (note) lines.push(`Açıklama: ${note}`);
+        lines.push("Not: Bu bir taleptir; kesin randevu klinik onayı ile netleşir.");
+
+        const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+
+        feedback.textContent =
+          "WhatsApp açıldı. Mesajı gönderdiğinizde talebiniz iletilir; kesin randevu klinik onayı sonrası oluşur.";
+        feedback.classList.remove("hidden");
+      });
+    });
+  }
+
+  initAppointmentForms();
+  document.addEventListener("astro:page-load", initAppointmentForms);
+</script>

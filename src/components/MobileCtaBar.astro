@@ -2,19 +2,19 @@
 import { SITE } from "../consts";
 
 const linkBase =
-  "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] px-4 py-[0.65rem] text-[length:var(--text-sm)] font-bold no-underline";
+  "inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] px-2 py-[0.55rem] text-center text-[0.95rem] font-bold no-underline sm:text-[length:var(--text-sm)]";
 ---
 
 <nav
-  class="mobile-cta fixed inset-x-0 bottom-0 z-[35] grid w-full grid-cols-2 gap-2 border-t border-[color:var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-elevated)_94%,transparent)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(47,53,66,0.08)] backdrop-blur-[12px] md:hidden"
+  class="mobile-cta fixed inset-x-0 bottom-0 z-[35] grid w-full grid-cols-3 gap-2 border-t border-[color:var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-elevated)_94%,transparent)] px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(47,53,66,0.08)] backdrop-blur-[12px] md:hidden"
   aria-label="Hızlı iletişim"
 >
   <a
     class={`${linkBase} bg-brand-primary !text-white`}
     href={`tel:${SITE.phoneTel}`}
-    aria-label={`Telefonla ara: ${SITE.phoneDisplay}`}
+    aria-label={`Hemen ara: ${SITE.phoneDisplay}`}
   >
-    Ara
+    Hemen Ara
   </a>
   <a
     class={`${linkBase} border border-[color-mix(in_srgb,var(--color-green)_55%,transparent)] bg-[color-mix(in_srgb,var(--color-green)_78%,white)] text-brand-secondary`}
@@ -25,10 +25,15 @@ const linkBase =
   >
     WhatsApp
   </a>
+  <a
+    class={`${linkBase} border border-[color:var(--color-border-strong)] bg-brand-elevated text-brand-secondary`}
+    href="/#randevu"
+  >
+    Randevu Al
+  </a>
 </nav>
 
 <style>
-  /* & class adında HTML escape olur; menü açıkken bar gizleme burada kalır */
   :global(body.nav-open) .mobile-cta {
     display: none;
   }

@@ -1,0 +1,175 @@
+---
+import { MAP_URL, METRO_WALK_DIRECTIONS_URL } from "../consts";
+
+const sectionTitle =
+  "m-0 mb-3 break-words font-display text-[clamp(1.5rem,4vw,var(--text-3xl))] leading-[var(--leading-tight)] tracking-[-0.01em] text-brand-secondary";
+---
+
+<section
+  id="konum"
+  class="scroll-mt-[calc(var(--header-height)+1rem)] py-12 md:py-16"
+  aria-labelledby="location-heading"
+>
+  <div
+    class="container grid items-center gap-8 overflow-hidden rounded-[var(--radius-xl)] border border-[color:var(--color-border)] bg-[color-mix(in_srgb,var(--color-bg-elevated)_78%,var(--color-lavender))] px-5 py-8 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:px-10 md:py-12"
+  >
+    <div class="min-w-0">
+      <p class="eyebrow">Konum avantajı</p>
+      <h2 id="location-heading" class={sectionTitle}>
+        Ostim Metro İstasyonu’na yürüyüş mesafesinde
+      </h2>
+      <p class="m-0 mb-4 max-w-[36rem] text-brand-text-muted">
+        Klinik Prestij Plaza’da, Ostim Metro çıkışına yakın konumdadır. Kesin yürüyüş süresi ve rota
+        için Google Haritalar’daki yol tarifini kullanın; mesafe koşullara göre değişebilir.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a
+          class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] bg-brand-primary px-5 py-[0.7rem] text-[length:var(--text-sm)] font-semibold !text-white no-underline hover:bg-[color-mix(in_srgb,var(--color-lavender-dark)_88%,black)]"
+          href={METRO_WALK_DIRECTIONS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Metro’ya yürüyüş tarifi
+        </a>
+        <a
+          class="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-sm)] border border-[color:var(--color-border-strong)] bg-brand-elevated px-5 py-[0.7rem] text-[length:var(--text-sm)] font-semibold text-brand-secondary no-underline hover:underline"
+          href={MAP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Kliniği haritada aç
+        </a>
+      </div>
+    </div>
+
+    <div class="location-scene relative mx-auto flex h-[12rem] w-full max-w-[22rem] items-end justify-center md:h-[14rem]" aria-hidden="true">
+      <div class="path-line"></div>
+      <div class="walker">
+        <span class="walker-body"></span>
+      </div>
+      <div class="pin">
+        <span class="pin-dot"></span>
+      </div>
+      <div class="metro-mark">M</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .path-line {
+    position: absolute;
+    left: 12%;
+    right: 18%;
+    bottom: 2.1rem;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-lavender-dark) 35%, transparent),
+      var(--color-lavender-dark)
+    );
+  }
+
+  .pin {
+    position: absolute;
+    right: 14%;
+    bottom: 2.4rem;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50% 50% 50% 0;
+    background: var(--color-lavender-dark);
+    transform: rotate(-45deg);
+    animation: pin-bob 2.4s ease-in-out infinite;
+  }
+
+  .pin-dot {
+    position: absolute;
+    inset: 28%;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .metro-mark {
+    position: absolute;
+    right: 8%;
+    bottom: 5.2rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.55rem;
+    background: var(--color-navy);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+
+  .walker {
+    position: absolute;
+    left: 12%;
+    bottom: 2.35rem;
+    width: 1.15rem;
+    height: 2.1rem;
+    animation: walk-along 4.8s ease-in-out infinite;
+  }
+
+  .walker-body {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px 999px 0.35rem 0.35rem;
+    background: color-mix(in srgb, var(--color-navy) 88%, white);
+    position: relative;
+  }
+
+  .walker-body::before {
+    content: "";
+    position: absolute;
+    top: -0.55rem;
+    left: 50%;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--color-coral);
+    transform: translateX(-50%);
+  }
+
+  @keyframes pin-bob {
+    0%,
+    100% {
+      transform: rotate(-45deg) translateY(0);
+    }
+    50% {
+      transform: rotate(-45deg) translateY(-6px);
+    }
+  }
+
+  @keyframes walk-along {
+    0% {
+      left: 12%;
+      opacity: 0.35;
+    }
+    12% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      left: 68%;
+      opacity: 0.2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pin,
+    .walker {
+      animation: none;
+    }
+
+    .walker {
+      left: 40%;
+      opacity: 1;
+    }
+  }
+</style>
